@@ -40,7 +40,7 @@
       }
     }
 
-    /* ================= 1. HERO OPENING (100% FULL SCREEN ON MOBILE, TABLET & LAPTOP) ================= */
+    /* ================= 1. HERO OPENING (100% FULL SCREEN, ZERO DELAY, ZERO BOTTOM TEXT) ================= */
     .hero-viewport {
       position: relative;
       width: 100%;
@@ -53,7 +53,6 @@
       transition: height 0.55s ease;
     }
 
-    /* Once opened & unlocked, fit cleanly to card proportion for smooth scrolling */
     body.unlocked .hero-viewport {
       height: auto;
       max-height: none;
@@ -73,7 +72,7 @@
       cursor: pointer;
     }
 
-    /* Clean HD Envelope Cover shown before tap */
+    /* Clean HD Envelope Cover stays visible until video's first frame actually renders (0s lag) */
     #cleanCoverImg {
       position: absolute;
       inset: 0;
@@ -82,7 +81,7 @@
       object-fit: cover;
       object-position: center;
       z-index: 30;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.25s ease;
       pointer-events: none;
     }
     #cleanCoverImg.hidden {
@@ -102,14 +101,14 @@
       pointer-events: none;
     }
 
-    /* Responsive framing for both Video and Main Card across Mobile, Tablet & Desktop */
+    /* Crops out the top Apple circle & bottom "Back to editing / Replay" bar completely off-screen */
     #openingVideo,
     .front-card-img {
       position: absolute;
       left: 0;
-      top: -15%;
+      top: -15.5%;
       width: 100%;
-      height: 132%;
+      height: 138%;
       object-fit: cover;
       object-position: center;
       transform: none;
@@ -119,8 +118,8 @@
     @media (max-width: 540px) {
       #openingVideo,
       .front-card-img {
-        top: -11%;
-        height: 124%;
+        top: -13.5%;
+        height: 136%;
       }
     }
 
@@ -128,34 +127,19 @@
       z-index: 10;
     }
 
-    /* Soft masks to hide top-right Apple icon & bottom "Back to editing" bar */
+    /* Subtle top-right rose-gold blend just in case tall screens peek at the corner */
     .apple-mask {
       position: absolute;
-      top: 4px;
-      right: 10px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
+      top: 0;
+      right: 0;
+      width: 64px;
+      height: 64px;
       z-index: 26;
       pointer-events: none;
-      background: radial-gradient(circle, rgba(196, 159, 174, 0.96) 40%, rgba(181, 141, 157, 0.75) 70%, rgba(181, 141, 157, 0) 100%);
-      filter: blur(2.5px);
+      background: radial-gradient(circle at 75% 25%, rgba(196, 159, 174, 0.98) 35%, rgba(181, 141, 157, 0) 75%);
       transition: opacity 0.6s ease;
     }
     .apple-mask.hidden { opacity: 0; }
-
-    .bottom-bar-mask {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 42px;
-      z-index: 26;
-      pointer-events: none;
-      background: linear-gradient(to top, #a67f8f 55%, rgba(166, 127, 143, 0.85) 75%, rgba(166, 127, 143, 0) 100%);
-      transition: opacity 0.6s ease;
-    }
-    .bottom-bar-mask.hidden { opacity: 0; }
 
     /* Fixed floating song toggle so guest can mute/unmute anywhere in the entire card */
     .sound-toggle {
@@ -680,13 +664,12 @@
       <img src="envelope.jpeg" alt="" id="cleanCoverImg" />
 
       <div class="video-wrapper" id="videoWrapper">
-        <video id="openingVideo" playsinline webkit-playsinline preload="metadata" loop>
+        <video id="openingVideo" playsinline webkit-playsinline preload="auto" loop>
           <source src="opening-final.mp4" type="video/mp4" />
         </video>
       </div>
 
       <div class="apple-mask" id="appleMask"></div>
-      <div class="bottom-bar-mask" id="bottomBarMask"></div>
 
       <img src="card-main.jpeg" alt="" class="front-card-img" id="frontCardImg" />
     </section>
@@ -1128,7 +1111,6 @@
   <button type="button" class="sound-toggle" id="soundToggle" onclick="toggleVideoAudio(event)">🔊 Song On</button>
 
   <script>
-    /* Unregister any old broken Service Workers so Vercel always serves the fresh update */
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => {
         regs.forEach(r => r.unregister());
@@ -1139,21 +1121,21 @@
     const wrapper = document.getElementById('videoWrapper');
     const cleanCover = document.getElementById('cleanCoverImg');
     const appleMask = document.getElementById('appleMask');
-    const bottomBarMask = document.getElementById('bottomBarMask');
     const soundToggle = document.getElementById('soundToggle');
 
     let handedOff = false;
     let startedPlaying = false;
     let userMuted = false;
 
-    /* Reveal the main card after unboxing, while keeping the song playing continuously */
+    /* Pre-buffer first video frame immediately on page load so tap has zero delay */
+    video.load();
+
     function revealMainCardKeepSong() {
       if (handedOff) return;
       handedOff = true;
       wrapper.classList.add('hidden');
       cleanCover.classList.add('hidden');
       appleMask.classList.add('hidden');
-      bottomBarMask.classList.add('hidden');
       document.body.classList.add('unlocked');
       video.playbackRate = 1.0;
       video.loop = true;
@@ -1163,9 +1145,21 @@
       if (startedPlaying) return;
       startedPlaying = true;
       document.getElementById('tapTrigger').style.display = 'none';
-      cleanCover.classList.add('hidden');
 
-      /* Safety fallback timer: guarantees the card unlocks smoothly even if mobile network is slow */
+      /* Keep cleanCoverImg visible until video actually starts advancing frames (eliminates 1s blank/lag) */
+      const hideCoverWhenReady = () => {
+        if (video.currentTime > 0.04) {
+          cleanCover.classList.add('hidden');
+        } else {
+          requestAnimationFrame(hideCoverWhenReady);
+        }
+      };
+      requestAnimationFrame(hideCoverWhenReady);
+
+      /* Safety fallback: fade cover after 700ms max even on slow connections */
+      setTimeout(() => cleanCover.classList.add('hidden'), 700);
+
+      /* Safety fallback: unlock full card smoothly after unboxing finishes */
       setTimeout(() => {
         if (!handedOff) revealMainCardKeepSong();
       }, 7200);
@@ -1207,7 +1201,6 @@
       }
     });
 
-    /* Automatically pause song if user closes/minimizes tab or locks phone, resume when back */
     document.addEventListener('visibilitychange', () => {
       if (!startedPlaying) return;
       if (document.hidden) {
