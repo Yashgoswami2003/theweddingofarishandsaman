@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>The Blessed Nikah of Arish &amp; Saman | 28 – 30 December 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,34 +18,52 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
       overflow-y: hidden;
     }
     body.unlocked { overflow-y: auto; }
 
+    /* Responsive Shell: Full width on Mobile, centered royal frame on Tablet & Laptop */
     .invite-shell {
-      width: min(100vw, 420px, 75.5dvh);
+      width: min(100vw, 430px);
       background: #f4eff1;
       position: relative;
       box-shadow: 0 0 90px rgba(0, 0, 0, 0.85);
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 540px) {
       .invite-shell {
-        width: 100%;
-        max-width: 420px;
+        width: 100vw;
+        max-width: 100%;
+        box-shadow: none;
       }
     }
 
-    /* ================= 1. HERO OPENING ================= */
+    /* ================= 1. HERO OPENING (100% FULL SCREEN ON MOBILE, TABLET & LAPTOP) ================= */
     .hero-viewport {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 11.92;
-      height: auto;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
       margin: 0 auto;
       background: #b58d9d;
       overflow: hidden;
+      transition: height 0.55s ease;
+    }
+
+    /* Once opened & unlocked, fit cleanly to card proportion for smooth scrolling */
+    body.unlocked .hero-viewport {
+      height: auto;
+      max-height: none;
+      aspect-ratio: 9 / 12.2;
+    }
+
+    @media (max-width: 540px) {
+      body.unlocked .hero-viewport {
+        aspect-ratio: 9 / 13.8;
+      }
     }
 
     .tap-trigger {
@@ -55,6 +73,7 @@
       cursor: pointer;
     }
 
+    /* Clean HD Envelope Cover shown before tap */
     #cleanCoverImg {
       position: absolute;
       inset: 0;
@@ -83,22 +102,33 @@
       pointer-events: none;
     }
 
+    /* Responsive framing for both Video and Main Card across Mobile, Tablet & Desktop */
     #openingVideo,
     .front-card-img {
       position: absolute;
       left: 0;
-      top: -16.1%;
+      top: -15%;
       width: 100%;
-      height: 134.2%;
-      object-fit: fill;
+      height: 132%;
+      object-fit: cover;
+      object-position: center;
       transform: none;
       image-rendering: auto;
+    }
+
+    @media (max-width: 540px) {
+      #openingVideo,
+      .front-card-img {
+        top: -11%;
+        height: 124%;
+      }
     }
 
     .front-card-img {
       z-index: 10;
     }
 
+    /* Soft masks to hide top-right Apple icon & bottom "Back to editing" bar */
     .apple-mask {
       position: absolute;
       top: 4px;
@@ -119,7 +149,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 36px;
+      height: 42px;
       z-index: 26;
       pointer-events: none;
       background: linear-gradient(to top, #a67f8f 55%, rgba(166, 127, 143, 0.85) 75%, rgba(166, 127, 143, 0) 100%);
@@ -130,14 +160,14 @@
     /* Fixed floating song toggle so guest can mute/unmute anywhere in the entire card */
     .sound-toggle {
       position: fixed;
-      bottom: 16px;
-      right: 16px;
+      bottom: 18px;
+      right: 18px;
       z-index: 999;
-      background: rgba(78, 59, 70, 0.85);
+      background: rgba(78, 59, 70, 0.88);
       color: #f8f2f4;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 22px;
-      padding: 7px 14px;
+      padding: 8px 14px;
       font-family: 'Montserrat', Arial, sans-serif;
       font-size: 9px;
       font-weight: 600;
@@ -650,10 +680,8 @@
       <img src="envelope.jpeg" alt="" id="cleanCoverImg" />
 
       <div class="video-wrapper" id="videoWrapper">
-        <video id="openingVideo" playsinline preload="auto" loop>
+        <video id="openingVideo" playsinline webkit-playsinline preload="metadata" loop>
           <source src="opening-final.mp4" type="video/mp4" />
-          <source src="opening-web.mp4" type="video/mp4" />
-          <source src="opening.mp4" type="video/mp4" />
         </video>
       </div>
 
@@ -1100,31 +1128,11 @@
   <button type="button" class="sound-toggle" id="soundToggle" onclick="toggleVideoAudio(event)">🔊 Song On</button>
 
   <script>
-    /* Offline cache so images, video & song keep playing even without internet */
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      const swCode = `
-        const CACHE = 'nikah-arish-saman-v7';
-        self.addEventListener('install', e => {
-          e.waitUntil(
-            caches.open(CACHE).then(c => c.addAll([
-              './', './index.html', './envelope.jpeg', './card-main.jpeg',
-              './opening-final.mp4', './opening.mp4'
-            ]).catch(() => {}))
-          );
-          self.skipWaiting();
-        });
-        self.addEventListener('fetch', e => {
-          e.respondWith(
-            caches.match(e.request).then(res => res || fetch(e.request).then(netRes => {
-              const copy = netRes.clone();
-              caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-              return netRes;
-            }).catch(() => caches.match('./index.html')))
-          );
-        });
-      `;
-      const swBlob = new Blob([swCode], { type: 'application/javascript' });
-      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    /* Unregister any old broken Service Workers so Vercel always serves the fresh update */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister());
+      }).catch(() => {});
     }
 
     const video = document.getElementById('openingVideo');
@@ -1138,13 +1146,6 @@
     let startedPlaying = false;
     let userMuted = false;
 
-    video.addEventListener('loadeddata', () => {
-      if (!startedPlaying) {
-        video.pause();
-        video.currentTime = 0;
-      }
-    });
-
     /* Reveal the main card after unboxing, while keeping the song playing continuously */
     function revealMainCardKeepSong() {
       if (handedOff) return;
@@ -1154,7 +1155,6 @@
       appleMask.classList.add('hidden');
       bottomBarMask.classList.add('hidden');
       document.body.classList.add('unlocked');
-      /* Reset playbackRate to 1.0 so the song plays at its natural speed & loops continuously */
       video.playbackRate = 1.0;
       video.loop = true;
     }
@@ -1164,6 +1164,11 @@
       startedPlaying = true;
       document.getElementById('tapTrigger').style.display = 'none';
       cleanCover.classList.add('hidden');
+
+      /* Safety fallback timer: guarantees the card unlocks smoothly even if mobile network is slow */
+      setTimeout(() => {
+        if (!handedOff) revealMainCardKeepSong();
+      }, 7200);
 
       video.currentTime = 0;
       video.playbackRate = 1.65;
@@ -1198,7 +1203,6 @@
     video.addEventListener('error', revealMainCardKeepSong, true);
     video.addEventListener('timeupdate', () => {
       if (startedPlaying && !handedOff && video.currentTime >= 10.6) {
-        /* Do NOT pause video — let the song continue playing in loop across the whole card */
         revealMainCardKeepSong();
       }
     });
