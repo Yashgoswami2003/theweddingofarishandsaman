@@ -682,13 +682,14 @@
     align-items: center;
     justify-content: center;
   }
+  /* Top-aligned 1.16x zoom se neeche ke 'Back to editing' aur 'Replay' buttons 100% crop ho jayenge */
   #royalIntroVideo {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.15);
+    transform: scale(1.16);
     transform-origin: center top;
     z-index: 1;
   }
@@ -705,45 +706,21 @@
     opacity: 0;
     pointer-events: none;
   }
-  /* Front par wahi gol A&S TAP TO OPEN wax-seal button */
-  #royalIntroBtn {
+  /* Asli A&S embossed wax seal ke upar sirf transparent glowing ring (no fake solid button) */
+  #royalSealRing {
     position: relative;
     z-index: 10;
-    width: 104px;
-    height: 104px;
+    width: 112px;
+    height: 112px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 238, 242, 0.82);
-    background: radial-gradient(circle at 35% 30%, #d9afb9, #9d6d7b 70%, #7a4f5c);
-    color: #fff8fa;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 25px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+    border: 1.5px solid rgba(255, 240, 245, 0.55);
+    background: transparent;
     cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    animation: royalPulse 2.1s infinite ease-in-out;
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+    animation: sealRingPulse 2.1s infinite ease-in-out;
   }
-  #royalIntroBtn span.sub {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    margin-top: 3px;
-    opacity: 0.94;
-    font-family: sans-serif;
-  }
-  #royalIntroBtn.fly-away {
-    animation: none;
-    transform: translateY(-220px) scale(0.38) rotate(24deg);
-    opacity: 0;
-    pointer-events: none;
-  }
-  @keyframes royalPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 12px 30px rgba(0,0,0,0.52), 0 0 0 0 rgba(217,175,185,0.55); }
-    50% { transform: scale(1.06); box-shadow: 0 16px 36px rgba(0,0,0,0.6), 0 0 0 16px rgba(217,175,185,0); }
+  @keyframes sealRingPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 232, 238, 0.45); }
+    50% { transform: scale(1.07); box-shadow: 0 0 0 18px rgba(255, 232, 238, 0); }
   }
 </style>
 
@@ -754,10 +731,7 @@
       <source src="./opening.mp4" type="video/mp4" />
     </video>
     <img id="royalIntroCover" src="./envelope.jpeg" alt="A&S Sealed Envelope" />
-    <button id="royalIntroBtn" type="button" aria-label="Tap to Open Invitation">
-      A&amp;S
-      <span class="sub">TAP TO OPEN</span>
-    </button>
+    <button id="royalSealRing" type="button" aria-label="Tap A&S Seal to Open"></button>
   </div>
 </div>
 
@@ -769,7 +743,7 @@
   const screen = document.getElementById('royalIntroScreen');
   const cover = document.getElementById('royalIntroCover');
   const video = document.getElementById('royalIntroVideo');
-  const btn = document.getElementById('royalIntroBtn');
+  const ring = document.getElementById('royalSealRing');
   let started = false;
   let finished = false;
 
@@ -786,7 +760,7 @@
     window.scrollTo(0, 0);
 
     screen.classList.add('done');
-    setTimeout(() => screen.remove(), 800);
+    setTimeout(() => screen.remove(), 750);
   }
 
   function playIntro() {
@@ -797,32 +771,32 @@
     audio.loop = true;
     audio.play().catch(() => {});
 
-    // Gol button upar ud kar gayab hoga
-    btn.classList.add('fly-away');
+    ring.style.display = 'none';
 
     video.muted = true;
     video.currentTime = 0;
     const p = video.play();
     if (p !== undefined) {
       p.then(() => {
-        setTimeout(() => cover.classList.add('hide'), 150);
+        setTimeout(() => cover.classList.add('hide'), 120);
       }).catch(() => finishIntro());
     } else {
       cover.classList.add('hide');
     }
 
     video.addEventListener('timeupdate', () => {
-      if (video.currentTime >= 10.2) finishIntro();
+      if (video.currentTime >= 10.3) finishIntro();
     });
     video.addEventListener('ended', finishIntro);
-    setTimeout(finishIntro, 10500);
+    setTimeout(finishIntro, 10600);
   }
 
-  btn.addEventListener('click', playIntro);
+  ring.addEventListener('click', playIntro);
   screen.addEventListener('click', playIntro);
 })();
 </script>
 <!-- ROYAL-LOCK-END -->
+
   <div class="invite-shell">
 
     <!-- ================= 1. HERO OPENING ================= -->
@@ -1524,3 +1498,4 @@
   </script>
 </body>
 </html>
+
