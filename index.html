@@ -653,6 +653,10 @@
     visibility: hidden !important;
     pointer-events: none !important;
   }
+  /* Purane envelope/video layer ko permanently hide karein taaki card-main.jpeg dikhe */
+  #envelopeStage, .envelope-stage, video, img[src*="envelope.jpeg"] {
+    display: none !important;
+  }
   #royalLockOverlay {
     position: fixed;
     inset: 0;
@@ -765,28 +769,22 @@
     if (started) return;
     started = true;
 
-    // 1. Song turant start karein
     const audio = document.querySelector('audio') || new Audio('./song.mpeg');
     audio.loop = true;
     audio.play().catch(() => {});
 
-    // 2. Gol A&S button ud kar alag hoga
     sealBtn.classList.add('fly-away');
 
-    // 3. Thodi der baad ribbon khulegi (bow-tied -> bow-untie)
     setTimeout(() => {
       overlay.classList.add('untying');
     }, 350);
 
-    // 4. Ribbon khulne ke baad hi andr ka card unlock hokar dikhega
     setTimeout(() => {
       document.documentElement.classList.remove('royal-locked');
       document.body.classList.remove('royal-locked');
-      const oldStage = document.getElementById('envelopeStage') || document.querySelector('.envelope-stage');
-      if (oldStage) oldStage.style.display = 'none';
       overlay.classList.add('opened');
       setTimeout(() => overlay.remove(), 1150);
-    }, 1850);
+    }, 2200);
   }
 
   sealBtn.addEventListener('click', openRoyalInvite);
@@ -794,6 +792,7 @@
 })();
 </script>
 <!-- ROYAL-LOCK-END -->
+
   <div class="invite-shell">
 
     <!-- ================= 1. HERO OPENING ================= -->
@@ -1495,4 +1494,5 @@
   </script>
 </body>
 </html>
+
 
