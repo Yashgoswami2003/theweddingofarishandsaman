@@ -653,12 +653,9 @@
     visibility: hidden !important;
     pointer-events: none !important;
   }
-  /* Purane duplicate envelope/bow animation ko permanently hide karein taaki 2 baar opening na ho */
-  #envelopeStage, .envelope-stage, .envelope-wrapper, #envelope-container,
-  img[src*="envelope.jpeg"], img[src*="bow-tied.jpeg"], img[src*="bow-untie.jpeg"] {
+  /* Original duplicate intro stage ko hide rakhein taaki 2 baar opening na ho */
+  #envelopeStage, .envelope-stage {
     display: none !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
   }
   #royalLockOverlay {
     position: fixed;
@@ -669,7 +666,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    transition: opacity 0.8s ease;
+    transition: opacity 0.85s ease;
   }
   #royalLockOverlay.fade-out {
     opacity: 0;
@@ -686,14 +683,14 @@
     align-items: center;
     justify-content: center;
   }
-  /* Video ko thoda zoom (scale 1.14) karke neeche ke Replay/Back to editing buttons crop kar diye */
+  /* Video ko halka zoom (1.13x) karke neeche ke Replay / Back to editing buttons crop kiye */
   #royalOpeningVideo {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.14);
+    transform: scale(1.13);
     transform-origin: center top;
     z-index: 1;
   }
@@ -704,12 +701,10 @@
     height: 100%;
     object-fit: cover;
     z-index: 2;
-    display: block !important;
-    opacity: 1 !important;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.25s ease;
   }
   #royalCoverImg.hide {
-    opacity: 0 !important;
+    opacity: 0;
     pointer-events: none;
   }
   #royalSealTapZone {
@@ -719,7 +714,7 @@
     height: 118px;
     border-radius: 50%;
     border: none;
-    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+    background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
     cursor: pointer;
     animation: sealGlow 2s infinite ease-in-out;
   }
@@ -729,7 +724,7 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
-    color: rgba(255, 245, 248, 0.94);
+    color: rgba(255, 245, 248, 0.95);
     font-family: Georgia, serif;
     font-size: 12px;
     letter-spacing: 3px;
@@ -779,7 +774,7 @@
     document.documentElement.classList.remove('royal-locked');
     document.body.classList.remove('royal-locked');
     overlay.classList.add('fade-out');
-    setTimeout(() => overlay.remove(), 850);
+    setTimeout(() => overlay.remove(), 900);
   }
 
   function startOpeningSequence() {
@@ -816,12 +811,6 @@
 })();
 </script>
 <!-- ROYAL-LOCK-END -->
-
-
-
-
-
-
   <div class="invite-shell">
 
     <!-- ================= 1. HERO OPENING ================= -->
@@ -831,7 +820,7 @@
       <img src="envelope.jpeg" alt="" id="cleanCoverImg" />
 
       <div class="video-wrapper" id="videoWrapper">
-        <video id="openingVideo" playsinline preload="auto" loop muted playsinline webkit-playsinline preload="auto">
+        <video id="openingVideo" playsinline preload="auto" loop>
           <source src="opening-final.mp4" type="video/mp4" />
           <source src="opening-web.mp4" type="video/mp4" />
           <source src="opening.mp4" type="video/mp4" />
@@ -1336,7 +1325,7 @@
       bottomBarMask.classList.add('hidden');
       document.body.classList.add('unlocked');
       /* Reset playbackRate to 1.0 so the song plays at its natural speed & loops continuously */
-      video.muted = true; video.playbackRate = 0.85;
+      video.playbackRate = 1.0;
       video.loop = true;
     }
 
@@ -1523,10 +1512,3 @@
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
