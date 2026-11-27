@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -685,7 +685,7 @@
 
       <div class="envelope-stage" id="envelopeStage">
         <img src="envelope.jpeg" alt="A&S Royal Envelope" id="cleanCoverImg" />
-        <div class="hero-wax-seal" id="heroWaxSeal"><span>A&amp;S</span></div>
+        
       </div>
 
       <div class="video-wrapper" id="videoWrapper">
@@ -1138,14 +1138,14 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.getRegistrations().then(r => r.forEach(x => x.unregister())); if (window.caches) caches.keys().then(k => k.forEach(x => caches.delete(x)));
     }
 
     const video = document.getElementById('openingVideo');
     const bgSong = document.getElementById('bgSong');
     const wrapper = document.getElementById('videoWrapper');
     const envelopeStage = document.getElementById('envelopeStage');
-    const heroWaxSeal = document.getElementById('heroWaxSeal');
+    
     const appleMask = document.getElementById('appleMask');
     const tapTrigger = document.getElementById('tapTrigger');
 
@@ -1180,13 +1180,11 @@
 
       /* 3. Visibly lift the center round A&S wax coin off first */
       setTimeout(() => {
-        heroWaxSeal.classList.add('coin-lift-off');
+        
       }, 150);
 
       /* 4. Fade envelope cover out so the ribbon opening video plays smoothly */
-      setTimeout(() => {
-        envelopeStage.classList.add('hidden');
-      }, 950);
+      setTimeout(() => { envelopeStage.classList.add('hidden'); }, 350); setTimeout(() => { if (!handedOff && (video.paused || video.readyState < 2)) revealMainCardKeepSong(); }, 1300);
 
       /* 5. Unlock scrollable Nikah card after opening video finishes */
       setTimeout(() => {
