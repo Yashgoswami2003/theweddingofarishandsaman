@@ -43,7 +43,7 @@
       }
     }
 
-    /* ================= 1. HERO OPENING (ROUND A&S COIN LIFTS OFF -> RIBBON VIDEO -> ROYAL CARD) ================= */
+    /* ================= 1. HERO OPENING (OPENS ONLY ON USER CLICK/TAP) ================= */
     .hero-viewport {
       position: relative;
       width: 100%;
@@ -71,18 +71,15 @@
     .tap-trigger {
       position: absolute;
       inset: 0;
-      z-index: 60;
+      z-index: 50;
       cursor: pointer;
     }
 
     .envelope-stage {
       position: absolute;
       inset: 0;
-      z-index: 40;
+      z-index: 32;
       background: #b58d9d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       transition: opacity 0.65s ease;
       pointer-events: none;
     }
@@ -99,57 +96,10 @@
       object-position: center center;
     }
 
-    /* Center 3D Round A&S Wax Coin Seal that lifts up & off on user tap */
-    .hero-wax-seal {
-      position: relative;
-      z-index: 45;
-      width: 112px;
-      height: 112px;
-      border-radius: 52% 48% 51% 49% / 49% 52% 48% 51%;
-      background: radial-gradient(circle at 32% 28%, #f8eaef 0%, #d8b5c2 38%, #ac8192 75%, #845b6c 100%);
-      box-shadow:
-        0 14px 28px rgba(48, 26, 36, 0.45),
-        inset 0 3px 7px rgba(255, 255, 255, 0.85),
-        inset 0 -5px 10px rgba(68, 38, 50, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: sealPulse 2.2s ease-in-out infinite;
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
-    }
-    .hero-wax-seal::before {
-      content: '';
-      position: absolute;
-      inset: 13px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 65% 70%, #ebd4dc 0%, #be94a4 55%, #956b7b 100%);
-      box-shadow: inset 0 3px 7px rgba(62, 34, 46, 0.55), 0 1px 2px rgba(255, 255, 255, 0.75);
-    }
-    .hero-wax-seal span {
-      position: relative;
-      z-index: 2;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      color: #f7ebef;
-      text-shadow: 0 1px 3px rgba(68, 38, 50, 0.65);
-    }
-    .hero-wax-seal.coin-lift-off {
-      animation: none;
-      transform: translateY(-170px) scale(1.22) rotate(-10deg);
-      opacity: 0;
-    }
-
-    @keyframes sealPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.045); }
-    }
-
     .video-wrapper {
       position: absolute;
       inset: 0;
-      z-index: 25;
+      z-index: 20;
       overflow: hidden;
       background: #b58d9d;
       transition: opacity 0.65s ease;
@@ -190,7 +140,7 @@
       right: 0;
       width: 64px;
       height: 64px;
-      z-index: 30;
+      z-index: 26;
       pointer-events: none;
       background: radial-gradient(circle at 75% 25%, rgba(196, 159, 174, 0.98) 35%, rgba(181, 141, 157, 0) 75%);
       transition: opacity 0.6s ease;
@@ -679,13 +629,12 @@
 <body>
   <div class="invite-shell">
 
-    <!-- ================= 1. HERO OPENING (ROUND A&S COIN LIFTS OFF ON TAP -> RIBBON VIDEO -> ROYAL CARD) ================= -->
+    <!-- ================= 1. HERO OPENING (OPENS ONLY WHEN USER CLICKS) ================= -->
     <section class="hero-viewport">
       <div class="tap-trigger" id="tapTrigger"></div>
 
       <div class="envelope-stage" id="envelopeStage">
         <img src="envelope.jpeg" alt="A&S Royal Envelope" id="cleanCoverImg" />
-        <div class="hero-wax-seal" id="heroWaxSeal"><span>A&amp;S</span></div>
       </div>
 
       <div class="video-wrapper" id="videoWrapper">
@@ -694,6 +643,7 @@
         </video>
       </div>
 
+      <!-- Supports song.mpeg (your exact MPEG File) and song.mp3 automatically -->
       <audio id="bgSong" preload="auto" loop>
         <source src="song.mpeg" type="audio/mpeg" />
         <source src="song.mp3" type="audio/mpeg" />
@@ -1145,7 +1095,6 @@
     const bgSong = document.getElementById('bgSong');
     const wrapper = document.getElementById('videoWrapper');
     const envelopeStage = document.getElementById('envelopeStage');
-    const heroWaxSeal = document.getElementById('heroWaxSeal');
     const appleMask = document.getElementById('appleMask');
     const tapTrigger = document.getElementById('tapTrigger');
 
@@ -1161,41 +1110,35 @@
       document.body.classList.add('unlocked');
     }
 
-    /* Opens ONLY when user clicks/taps: 1. Round A&S Coin lifts up -> 2. Ribbon video plays -> 3. Full card opens */
+    /* Opens ONLY when user clicks/taps on the envelope */
     function openCardOnClick() {
       if (startedOpening) return;
       startedOpening = true;
       tapTrigger.style.display = 'none';
 
-      /* 1. Play downloaded song.mpeg continuously until user closes tab or card */
+      /* Play song.mpeg continuously until user closes tab or card */
       bgSong.volume = 1.0;
       bgSong.muted = false;
       bgSong.play().catch(() => {});
 
-      /* 2. Start opening video behind the envelope */
-      video.muted = true; video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.playbackRate = 0.85; try { video.currentTime = 0; } catch (e) {} video.play().catch(() => {});
+      /* Play opening video */
+      video.muted = true;
+      video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.playbackRate = 0.85;
+      try { video.currentTime = 0; } catch (e) {}
+      video.play().catch(() => {});
 
-      /* 3. Visibly lift the center round A&S wax coin off first */
-      setTimeout(() => {
-        heroWaxSeal.classList.add('coin-lift-off');
-      }, 150);
-
-      /* 4. Fade envelope cover out so the ribbon opening video plays smoothly */
+      /* Smoothly reveal video after 0.6s */
       setTimeout(() => {
         envelopeStage.classList.add('hidden');
-      }, 950);
+      }, 600);
 
-      /* 5. Unlock scrollable Nikah card after opening video finishes */
+      /* Unlock scrollable card after opening animation completes */
       setTimeout(() => {
         if (!handedOff) revealMainCardKeepSong();
-      }, 11000);
+      }, 10800);
     }
 
     tapTrigger.addEventListener('click', openCardOnClick, { once: true });
-    tapTrigger.addEventListener('touchend', function(e) {
-      e.preventDefault();
-      openCardOnClick();
-    }, { once: true });
 
     video.addEventListener('error', revealMainCardKeepSong, true);
     video.addEventListener('timeupdate', () => {
@@ -1204,6 +1147,7 @@
       }
     });
 
+    /* Stop song immediately when user cuts/switches tab or closes card */
     function stopSongCompletely() {
       bgSong.pause();
       video.pause();
