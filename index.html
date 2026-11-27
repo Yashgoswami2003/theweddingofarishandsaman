@@ -685,7 +685,7 @@
 
       <div class="envelope-stage" id="envelopeStage">
         <img src="envelope.jpeg" alt="A&S Royal Envelope" id="cleanCoverImg" />
-        
+        <div class="hero-wax-seal" id="heroWaxSeal"><span>A&amp;S</span></div>
       </div>
 
       <div class="video-wrapper" id="videoWrapper">
@@ -1145,7 +1145,7 @@
     const bgSong = document.getElementById('bgSong');
     const wrapper = document.getElementById('videoWrapper');
     const envelopeStage = document.getElementById('envelopeStage');
-    
+    const heroWaxSeal = document.getElementById('heroWaxSeal');
     const appleMask = document.getElementById('appleMask');
     const tapTrigger = document.getElementById('tapTrigger');
 
@@ -1173,18 +1173,17 @@
       bgSong.play().catch(() => {});
 
       /* 2. Start opening video behind the envelope */
-      video.muted = true;
-      video.playbackRate = 1.0;
-      try { video.currentTime = 0; } catch (e) {}
-      video.play().catch(() => {});
+      video.muted = true; video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.playbackRate = 0.85; try { video.currentTime = 0; } catch (e) {} video.play().catch(() => {});
 
       /* 3. Visibly lift the center round A&S wax coin off first */
       setTimeout(() => {
-        
+        heroWaxSeal.classList.add('coin-lift-off');
       }, 150);
 
       /* 4. Fade envelope cover out so the ribbon opening video plays smoothly */
-      if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 768) { envelopeStage.style.transition = 'transform 3.0s cubic-bezier(0.22, 1, 0.36, 1), opacity 2.8s ease'; envelopeStage.style.transform = 'scale(1.06)'; envelopeStage.classList.add('hidden'); setTimeout(() => revealMainCardKeepSong(), 2700); } else { setTimeout(() => envelopeStage.classList.add('hidden'), 350); } setTimeout(() => { if (!handedOff && (video.paused || video.readyState < 2)) revealMainCardKeepSong(); }, 1300);
+      setTimeout(() => {
+        envelopeStage.classList.add('hidden');
+      }, 950);
 
       /* 5. Unlock scrollable Nikah card after opening video finishes */
       setTimeout(() => {
@@ -1351,5 +1350,3 @@
   </script>
 </body>
 </html>
-
-
