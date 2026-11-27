@@ -653,8 +653,12 @@
     visibility: hidden !important;
     pointer-events: none !important;
   }
-  #envelopeStage, .envelope-stage {
+  /* Purane duplicate envelope/bow animation ko permanently hide karein taaki 2 baar opening na ho */
+  #envelopeStage, .envelope-stage, .envelope-wrapper, #envelope-container,
+  img[src*="envelope.jpeg"], img[src*="bow-tied.jpeg"], img[src*="bow-untie.jpeg"] {
     display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
   #royalLockOverlay {
     position: fixed;
@@ -665,7 +669,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    transition: opacity 0.9s ease;
+    transition: opacity 0.8s ease;
   }
   #royalLockOverlay.fade-out {
     opacity: 0;
@@ -682,22 +686,30 @@
     align-items: center;
     justify-content: center;
   }
-  #royalCoverImg, #royalOpeningVideo {
+  /* Video ko thoda zoom (scale 1.14) karke neeche ke Replay/Back to editing buttons crop kar diye */
+  #royalOpeningVideo {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-  #royalOpeningVideo {
+    transform: scale(1.14);
+    transform-origin: center top;
     z-index: 1;
   }
   #royalCoverImg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     z-index: 2;
-    transition: opacity 0.35s ease;
+    display: block !important;
+    opacity: 1 !important;
+    transition: opacity 0.3s ease;
   }
   #royalCoverImg.hide {
-    opacity: 0;
+    opacity: 0 !important;
     pointer-events: none;
   }
   #royalSealTapZone {
@@ -707,7 +719,7 @@
     height: 118px;
     border-radius: 50%;
     border: none;
-    background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
     cursor: pointer;
     animation: sealGlow 2s infinite ease-in-out;
   }
@@ -717,12 +729,12 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
-    color: rgba(255, 245, 248, 0.92);
+    color: rgba(255, 245, 248, 0.94);
     font-family: Georgia, serif;
     font-size: 12px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.65);
     pointer-events: none;
     animation: hintFade 2s infinite ease-in-out;
   }
@@ -739,8 +751,8 @@
 <div id="royalLockOverlay">
   <div class="royal-stage">
     <video id="royalOpeningVideo" muted playsinline webkit-playsinline preload="auto">
-      <source src="./opening-web.mp4" type="video/mp4" />
       <source src="./opening-final.mp4" type="video/mp4" />
+      <source src="./opening-web.mp4" type="video/mp4" />
     </video>
     <img id="royalCoverImg" src="./envelope.jpeg" alt="A&S Sealed Envelope" />
     <button id="royalSealTapZone" type="button" aria-label="Tap A&S Seal to Open"></button>
@@ -767,14 +779,13 @@
     document.documentElement.classList.remove('royal-locked');
     document.body.classList.remove('royal-locked');
     overlay.classList.add('fade-out');
-    setTimeout(() => overlay.remove(), 950);
+    setTimeout(() => overlay.remove(), 850);
   }
 
   function startOpeningSequence() {
     if (started) return;
     started = true;
 
-    // 1. Song turant start karein
     const audio = document.querySelector('audio') || new Audio('./song.mpeg');
     audio.loop = true;
     audio.play().catch(() => {});
@@ -782,14 +793,13 @@
     tapBtn.style.display = 'none';
     hint.style.display = 'none';
 
-    // 2. Asli flap-opening + ribbon-untie video chalayein
     video.muted = true;
     video.currentTime = 0;
     const playPromise = video.play();
 
     if (playPromise !== undefined) {
       playPromise.then(() => {
-        setTimeout(() => cover.classList.add('hide'), 150);
+        setTimeout(() => cover.classList.add('hide'), 120);
       }).catch(() => {
         unlockCard();
       });
@@ -797,9 +807,8 @@
       cover.classList.add('hide');
     }
 
-    // Video khatam hote hi (ya max 10.5 sec par) main Arish & Saman card reveal karein
     video.addEventListener('ended', unlockCard);
-    setTimeout(unlockCard, 10500);
+    setTimeout(unlockCard, 10200);
   }
 
   tapBtn.addEventListener('click', startOpeningSequence);
@@ -807,6 +816,7 @@
 })();
 </script>
 <!-- ROYAL-LOCK-END -->
+
 
 
 
@@ -1513,6 +1523,7 @@
   </script>
 </body>
 </html>
+
 
 
 
