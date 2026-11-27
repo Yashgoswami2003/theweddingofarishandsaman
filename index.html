@@ -653,7 +653,7 @@
     visibility: hidden !important;
     pointer-events: none !important;
   }
-  #envelopeStage, .envelope-stage, video {
+  #envelopeStage, .envelope-stage {
     display: none !important;
   }
   #royalLockOverlay {
@@ -665,111 +665,86 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    transition: opacity 1.2s ease, transform 1.2s ease;
+    transition: opacity 0.9s ease;
   }
-  #royalLockOverlay.opened {
+  #royalLockOverlay.fade-out {
     opacity: 0;
-    transform: scale(1.04);
     pointer-events: none;
   }
-  .royal-frame {
+  .royal-stage {
     position: relative;
     width: 100%;
     height: 100%;
     max-width: 480px;
     background: #23171d;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
   }
-  .royal-layer {
+  #royalCoverImg, #royalOpeningVideo {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  /* Stage 1: Sabse upar A&S Wax Seal Cover */
-  #royalSealCover {
-    z-index: 3;
-    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
-  }
-  #royalLockOverlay.seal-gone #royalSealCover {
-    transform: translateY(-105%);
-    opacity: 0;
-    pointer-events: none;
-  }
-  /* Stage 2: Neeche Band Ribbon (bow-tied) aur Khulta Ribbon (bow-untie) */
-  #royalBowTied {
-    z-index: 2;
-    transition: opacity 1.35s ease, transform 1.45s ease;
-  }
-  #royalBowUntie {
+  #royalOpeningVideo {
     z-index: 1;
-    opacity: 0;
-    transform: scale(1.03);
-    transition: opacity 1.35s ease, transform 1.45s ease;
   }
-  #royalLockOverlay.untying #royalBowTied {
-    opacity: 0;
-    transform: scale(1.05);
+  #royalCoverImg {
+    z-index: 2;
+    transition: opacity 0.35s ease;
   }
-  #royalLockOverlay.untying #royalBowUntie {
-    opacity: 1;
-    transform: scale(1);
-  }
-  /* Gol A&S Tap Button */
-  #royalSealBtn {
-    position: relative;
-    z-index: 10;
-    width: 104px;
-    height: 104px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 238, 242, 0.8);
-    background: radial-gradient(circle at 35% 30%, #d9afb9, #9d6d7b 70%, #7a4f5c);
-    color: #fff8fa;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 25px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 2px 6px rgba(255, 255, 255, 0.45);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    animation: sealPulse 2.2s infinite ease-in-out;
-    transition: transform 1.0s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
-  }
-  #royalSealBtn span.sub {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    margin-top: 3px;
-    opacity: 0.92;
-    font-family: sans-serif;
-  }
-  #royalSealBtn.fly-away {
-    animation: none;
-    transform: translateY(-220px) scale(0.4);
+  #royalCoverImg.hide {
     opacity: 0;
     pointer-events: none;
   }
-  @keyframes sealPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 0 0 rgba(217,175,185,0.55); }
-    50% { transform: scale(1.06); box-shadow: 0 16px 36px rgba(0,0,0,0.6), 0 0 0 15px rgba(217,175,185,0); }
+  #royalSealTapZone {
+    position: relative;
+    z-index: 5;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    border: none;
+    background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+    cursor: pointer;
+    animation: sealGlow 2s infinite ease-in-out;
+  }
+  #royalTapHint {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: rgba(255, 245, 248, 0.92);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    pointer-events: none;
+    animation: hintFade 2s infinite ease-in-out;
+  }
+  @keyframes sealGlow {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(235, 200, 210, 0.45); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 18px rgba(235, 200, 210, 0); }
+  }
+  @keyframes hintFade {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 1; }
   }
 </style>
 
 <div id="royalLockOverlay">
-  <div class="royal-frame">
-    <img id="royalBowUntie" class="royal-layer" src="./bow-untie.jpeg" alt="Untied Ribbon" />
-    <img id="royalBowTied" class="royal-layer" src="./bow-tied.jpeg" alt="Tied Ribbon" />
-    <img id="royalSealCover" class="royal-layer" src="./envelope.jpeg" alt="A&S Wax Seal Cover" />
-    <button id="royalSealBtn" type="button" aria-label="Open Invitation">
-      A&amp;S
-      <span class="sub">TAP TO OPEN</span>
-    </button>
+  <div class="royal-stage">
+    <video id="royalOpeningVideo" muted playsinline webkit-playsinline preload="auto">
+      <source src="./opening-web.mp4" type="video/mp4" />
+      <source src="./opening-final.mp4" type="video/mp4" />
+    </video>
+    <img id="royalCoverImg" src="./envelope.jpeg" alt="A&S Sealed Envelope" />
+    <button id="royalSealTapZone" type="button" aria-label="Tap A&S Seal to Open"></button>
+    <div id="royalTapHint">Tap Seal to Open</div>
   </div>
 </div>
 
@@ -779,10 +754,23 @@
   document.body.classList.add('royal-locked');
 
   const overlay = document.getElementById('royalLockOverlay');
-  const sealBtn = document.getElementById('royalSealBtn');
+  const cover = document.getElementById('royalCoverImg');
+  const video = document.getElementById('royalOpeningVideo');
+  const tapBtn = document.getElementById('royalSealTapZone');
+  const hint = document.getElementById('royalTapHint');
   let started = false;
+  let unlocked = false;
 
-  function openRoyalInvite() {
+  function unlockCard() {
+    if (unlocked) return;
+    unlocked = true;
+    document.documentElement.classList.remove('royal-locked');
+    document.body.classList.remove('royal-locked');
+    overlay.classList.add('fade-out');
+    setTimeout(() => overlay.remove(), 950);
+  }
+
+  function startOpeningSequence() {
     if (started) return;
     started = true;
 
@@ -791,29 +779,35 @@
     audio.loop = true;
     audio.play().catch(() => {});
 
-    // 2. Gol button aur wax-seal cover upar ki taraf hatenge -> neeche bow-tied ribbon dikhega
-    sealBtn.classList.add('fly-away');
-    overlay.classList.add('seal-gone');
+    tapBtn.style.display = 'none';
+    hint.style.display = 'none';
 
-    // 3. Thodi der baad ribbon dheere se khulegi (bow-tied -> bow-untie)
-    setTimeout(() => {
-      overlay.classList.add('untying');
-    }, 1200);
+    // 2. Asli flap-opening + ribbon-untie video chalayein
+    video.muted = true;
+    video.currentTime = 0;
+    const playPromise = video.play();
 
-    // 4. Ribbon khulne ke baad neeche ka poora card + countdown unlock hoga
-    setTimeout(() => {
-      document.documentElement.classList.remove('royal-locked');
-      document.body.classList.remove('royal-locked');
-      overlay.classList.add('opened');
-      setTimeout(() => overlay.remove(), 1250);
-    }, 2900);
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        setTimeout(() => cover.classList.add('hide'), 150);
+      }).catch(() => {
+        unlockCard();
+      });
+    } else {
+      cover.classList.add('hide');
+    }
+
+    // Video khatam hote hi (ya max 10.5 sec par) main Arish & Saman card reveal karein
+    video.addEventListener('ended', unlockCard);
+    setTimeout(unlockCard, 10500);
   }
 
-  sealBtn.addEventListener('click', openRoyalInvite);
-  overlay.addEventListener('click', openRoyalInvite);
+  tapBtn.addEventListener('click', startOpeningSequence);
+  overlay.addEventListener('click', startOpeningSequence);
 })();
 </script>
 <!-- ROYAL-LOCK-END -->
+
 
 
 
@@ -1519,6 +1513,7 @@
   </script>
 </body>
 </html>
+
 
 
 
