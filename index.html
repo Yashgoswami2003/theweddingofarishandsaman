@@ -639,163 +639,15 @@
     .footer-names { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 800; font-size: 30px; color: #7c566b; line-height: 1.15; }
     .footer-date { font-family: 'Montserrat', Arial, sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 3px; color: #6d5662; margin-top: 8px; }
   </style>
+<style>video { object-fit: cover !important; transform: scale(1.16) !important; transform-origin: center top !important; }</style>
 </head>
 <body>
-<!-- ROYAL-LOCK-START -->
-<style>
-  html.invite-locked, body.invite-locked {
-    overflow: hidden !important;
-    height: 100dvh !important;
-    max-height: 100dvh !important;
-  }
-  body.invite-locked > *:not(#royalIntroScreen):not(audio):not(script):not(style) {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-  #envelopeStage, .envelope-stage, #openingStage, .opening-stage {
-    display: none !important;
-  }
-  #royalIntroScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 2147483647;
-    background: #1a1116;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    transition: opacity 0.75s ease;
-  }
-  #royalIntroScreen.done {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .royal-box {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    max-width: 480px;
-    background: #23171d;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  /* Top-aligned 1.16x zoom se neeche ke 'Back to editing' aur 'Replay' buttons 100% crop ho jayenge */
-  #royalIntroVideo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.16);
-    transform-origin: center top;
-    z-index: 1;
-  }
-  #royalIntroCover {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 2;
-    transition: opacity 0.25s ease;
-  }
-  #royalIntroCover.hide {
-    opacity: 0;
-    pointer-events: none;
-  }
-  /* Asli A&S embossed wax seal ke upar sirf transparent glowing ring (no fake solid button) */
-  #royalSealRing {
-    position: relative;
-    z-index: 10;
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255, 240, 245, 0.55);
-    background: transparent;
-    cursor: pointer;
-    animation: sealRingPulse 2.1s infinite ease-in-out;
-  }
-  @keyframes sealRingPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 232, 238, 0.45); }
-    50% { transform: scale(1.07); box-shadow: 0 0 0 18px rgba(255, 232, 238, 0); }
-  }
-</style>
 
-<div id="royalIntroScreen">
-  <div class="royal-box">
-    <video id="royalIntroVideo" muted playsinline webkit-playsinline preload="auto">
-      <source src="./opening-final.mp4" type="video/mp4" />
-      <source src="./opening.mp4" type="video/mp4" />
-    </video>
-    <img id="royalIntroCover" src="./envelope.jpeg" alt="A&S Sealed Envelope" />
-    <button id="royalSealRing" type="button" aria-label="Tap A&S Seal to Open"></button>
-  </div>
-</div>
 
-<script>
-(function() {
-  document.documentElement.classList.add('invite-locked');
-  document.body.classList.add('invite-locked');
 
-  const screen = document.getElementById('royalIntroScreen');
-  const cover = document.getElementById('royalIntroCover');
-  const video = document.getElementById('royalIntroVideo');
-  const ring = document.getElementById('royalSealRing');
-  let started = false;
-  let finished = false;
 
-  function finishIntro() {
-    if (finished) return;
-    finished = true;
 
-    if (typeof window.revealMainCardKeepSong === 'function') {
-      try { window.revealMainCardKeepSong(); } catch (e) {}
-    }
 
-    document.documentElement.classList.remove('invite-locked');
-    document.body.classList.remove('invite-locked');
-    window.scrollTo(0, 0);
-
-    screen.classList.add('done');
-    setTimeout(() => screen.remove(), 750);
-  }
-
-  function playIntro() {
-    if (started) return;
-    started = true;
-
-    const audio = document.querySelector('audio') || new Audio('./song.mpeg');
-    audio.loop = true;
-    audio.play().catch(() => {});
-
-    ring.style.display = 'none';
-
-    video.muted = true;
-    video.currentTime = 0;
-    const p = video.play();
-    if (p !== undefined) {
-      p.then(() => {
-        setTimeout(() => cover.classList.add('hide'), 120);
-      }).catch(() => finishIntro());
-    } else {
-      cover.classList.add('hide');
-    }
-
-    video.addEventListener('timeupdate', () => {
-      if (video.currentTime >= 10.3) finishIntro();
-    });
-    video.addEventListener('ended', finishIntro);
-    setTimeout(finishIntro, 10600);
-  }
-
-  ring.addEventListener('click', playIntro);
-  screen.addEventListener('click', playIntro);
-})();
-</script>
-<!-- ROYAL-LOCK-END -->
 
   <div class="invite-shell">
 
@@ -806,7 +658,7 @@
       <img src="envelope.jpeg" alt="" id="cleanCoverImg" />
 
       <div class="video-wrapper" id="videoWrapper">
-        <video id="openingVideo" playsinline preload="auto" loop>
+        <video id="openingVideo" playsinline preload="auto" loop muted playsinline webkit-playsinline preload="auto">
           <source src="opening-final.mp4" type="video/mp4" />
           <source src="opening-web.mp4" type="video/mp4" />
           <source src="opening.mp4" type="video/mp4" />
@@ -1311,7 +1163,7 @@
       bottomBarMask.classList.add('hidden');
       document.body.classList.add('unlocked');
       /* Reset playbackRate to 1.0 so the song plays at its natural speed & loops continuously */
-      video.playbackRate = 1.0;
+      video.muted = true; video.playbackRate = 0.85;
       video.loop = true;
     }
 
@@ -1498,4 +1350,11 @@
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
 
