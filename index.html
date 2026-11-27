@@ -653,8 +653,7 @@
     visibility: hidden !important;
     pointer-events: none !important;
   }
-  /* Saare video tags aur purane duplicate stages ko permanently band karein taaki iPhone screen recording kabhi na dikhe */
-  video, #envelopeStage, .envelope-stage, #openingStage, .opening-stage {
+  #envelopeStage, .envelope-stage, #openingStage, .opening-stage {
     display: none !important;
   }
   #royalIntroScreen {
@@ -666,11 +665,10 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    transition: opacity 1.0s ease, transform 1.0s ease;
+    transition: opacity 0.7s ease;
   }
   #royalIntroScreen.done {
     opacity: 0;
-    transform: scale(1.04);
     pointer-events: none;
   }
   .royal-box {
@@ -684,68 +682,47 @@
     align-items: center;
     justify-content: center;
   }
-  .royal-img-layer {
+  /* Video ko top-aligned 1.15x zoom karne se neeche ke 'Back to editing' aur 'Replay' buttons screen ke bahar crop ho jayenge */
+  #royalIntroVideo {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-  /* Layer 1: Closed A&S Wax Seal Envelope */
-  #layerEnvelope {
-    z-index: 3;
-    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
-  }
-  #royalIntroScreen.step-1 #layerEnvelope {
-    transform: translateY(-105%) scale(1.03);
-    opacity: 0;
-    pointer-events: none;
-  }
-  /* Layer 2: Tied Ribbon */
-  #layerBowTied {
-    z-index: 2;
-    transition: opacity 1.3s ease, transform 1.4s ease;
-  }
-  #royalIntroScreen.step-2 #layerBowTied {
-    opacity: 0;
-    transform: scale(1.06);
-  }
-  /* Layer 3: Untied Ribbon */
-  #layerBowUntie {
+    transform: scale(1.15);
+    transform-origin: center top;
     z-index: 1;
-    opacity: 0;
-    transform: scale(1.03);
-    transition: opacity 1.3s ease, transform 1.4s ease;
   }
-  #royalIntroScreen.step-2 #layerBowUntie {
-    opacity: 1;
-    transform: scale(1);
+  #royalIntroCover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    transition: opacity 0.25s ease;
   }
-  /* Seal Tap Button */
-  #royalSealBtn {
-    position: relative;
-    z-index: 10;
-    width: 112px;
-    height: 112px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 238, 242, 0.65);
-    background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 70%);
-    cursor: pointer;
-    animation: sealPulse 2.1s infinite ease-in-out;
-    transition: transform 0.9s ease, opacity 0.8s ease;
-  }
-  #royalSealBtn.fly {
-    animation: none;
-    transform: translateY(-200px) scale(0.4);
+  #royalIntroCover.hide {
     opacity: 0;
     pointer-events: none;
   }
-  #royalHint {
+  #royalIntroBtn {
+    position: relative;
+    z-index: 5;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: none;
+    background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
+    cursor: pointer;
+    animation: royalPulse 2s infinite ease-in-out;
+  }
+  #royalIntroText {
     position: absolute;
-    bottom: 11%;
+    bottom: 10%;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 10;
+    z-index: 5;
     color: #fff6f8;
     font-family: Georgia, serif;
     font-size: 12px;
@@ -754,9 +731,8 @@
     text-shadow: 0 2px 10px rgba(0,0,0,0.75);
     pointer-events: none;
     white-space: nowrap;
-    transition: opacity 0.5s ease;
   }
-  @keyframes sealPulse {
+  @keyframes royalPulse {
     0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(235, 200, 210, 0.5); }
     50% { transform: scale(1.08); box-shadow: 0 0 0 18px rgba(235, 200, 210, 0); }
   }
@@ -764,11 +740,13 @@
 
 <div id="royalIntroScreen">
   <div class="royal-box">
-    <img id="layerBowUntie" class="royal-img-layer" src="./bow-untie.jpeg" alt="" />
-    <img id="layerBowTied" class="royal-img-layer" src="./bow-tied.jpeg" alt="" />
-    <img id="layerEnvelope" class="royal-img-layer" src="./envelope.jpeg" alt="A&S Sealed Envelope" />
-    <button id="royalSealBtn" type="button" aria-label="Tap Seal to Open"></button>
-    <div id="royalHint">Tap Seal to Open</div>
+    <video id="royalIntroVideo" muted playsinline webkit-playsinline preload="auto">
+      <source src="./opening-final.mp4" type="video/mp4" />
+      <source src="./opening.mp4" type="video/mp4" />
+    </video>
+    <img id="royalIntroCover" src="./envelope.jpeg" alt="A&S Sealed Envelope" />
+    <button id="royalIntroBtn" type="button" aria-label="Tap Seal to Open"></button>
+    <div id="royalIntroText">Tap Seal to Open</div>
   </div>
 </div>
 
@@ -778,54 +756,65 @@
   document.body.classList.add('invite-locked');
 
   const screen = document.getElementById('royalIntroScreen');
-  const sealBtn = document.getElementById('royalSealBtn');
-  const hint = document.getElementById('royalHint');
+  const cover = document.getElementById('royalIntroCover');
+  const video = document.getElementById('royalIntroVideo');
+  const btn = document.getElementById('royalIntroBtn');
+  const txt = document.getElementById('royalIntroText');
   let started = false;
+  let finished = false;
 
-  function openPureRoyalInvite() {
+  function finishIntro() {
+    if (finished) return;
+    finished = true;
+
+    if (typeof window.revealMainCardKeepSong === 'function') {
+      try { window.revealMainCardKeepSong(); } catch (e) {}
+    }
+
+    document.documentElement.classList.remove('invite-locked');
+    document.body.classList.remove('invite-locked');
+    window.scrollTo(0, 0);
+
+    screen.classList.add('done');
+    setTimeout(() => screen.remove(), 750);
+  }
+
+  function playIntro() {
     if (started) return;
     started = true;
 
-    // 1. Song turant start karein
     const audio = document.querySelector('audio') || new Audio('./song.mpeg');
     audio.loop = true;
     audio.play().catch(() => {});
 
-    hint.style.opacity = '0';
-    sealBtn.classList.add('fly');
+    btn.style.display = 'none';
+    txt.style.display = 'none';
 
-    // 2. Wax-seal envelope upar slide hokar khulega -> neeche tied ribbon dikhega
-    screen.classList.add('step-1');
+    video.muted = true;
+    video.currentTime = 0;
+    const p = video.play();
+    if (p !== undefined) {
+      p.then(() => {
+        setTimeout(() => cover.classList.add('hide'), 120);
+      }).catch(() => finishIntro());
+    } else {
+      cover.classList.add('hide');
+    }
 
-    // 3. Thodi der baad ribbon dheere se khulega (bow-tied -> bow-untie)
-    setTimeout(() => {
-      screen.classList.add('step-2');
-    }, 1250);
-
-    // 4. Main card reveal hoga (bina kisi screen recording ke)
-    setTimeout(() => {
-      if (typeof window.revealMainCardKeepSong === 'function') {
-        try { window.revealMainCardKeepSong(); } catch (e) {}
-      }
-      document.querySelectorAll('img').forEach(img => {
-        if (!img.classList.contains('royal-img-layer') && (img.src.includes('envelope.jpeg') || img.src.includes('bow-tied.jpeg') || img.src.includes('bow-untie.jpeg'))) {
-          img.src = './card-main.jpeg';
-        }
-      });
-      document.documentElement.classList.remove('invite-locked');
-      document.body.classList.remove('invite-locked');
-      window.scrollTo(0, 0);
-
-      screen.classList.add('done');
-      setTimeout(() => screen.remove(), 1050);
-    }, 2950);
+    // Video me 10.2 sec par opening complete hokar Arish & Saman card aa jata hai
+    video.addEventListener('timeupdate', () => {
+      if (video.currentTime >= 10.2) finishIntro();
+    });
+    video.addEventListener('ended', finishIntro);
+    setTimeout(finishIntro, 10500);
   }
 
-  sealBtn.addEventListener('click', openPureRoyalInvite);
-  screen.addEventListener('click', openPureRoyalInvite);
+  btn.addEventListener('click', playIntro);
+  screen.addEventListener('click', playIntro);
 })();
 </script>
 <!-- ROYAL-LOCK-END -->
+
 
 
   <div class="invite-shell">
@@ -1529,5 +1518,6 @@
   </script>
 </body>
 </html>
+
 
 
