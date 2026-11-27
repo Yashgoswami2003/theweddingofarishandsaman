@@ -1,1360 +1,640 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>The Blessed Nikah of Arish &amp; Saman | 28 – 30 December 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
+    :root {
+      --bg-dark: #241922;
+      --bg-plum: #3a2c38;
+      --blush: #ecd3da;
+      --blush-soft: #f7e9ed;
+      --rose-gold: #c896a4;
+      --text-light: #fdf6f8;
+      --text-muted: #dfcad1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html.locked, body.locked {
+      overflow: hidden !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+    }
 
     body {
-      background: #1d1820;
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: #171016;
+      color: var(--text-light);
+      font-family: 'Montserrat', sans-serif;
       display: flex;
       justify-content: center;
-      min-height: 100vh;
-      overflow-x: hidden;
-      overflow-y: hidden;
-    }
-    body.unlocked { overflow-y: auto; }
-
-    .invite-shell {
-      width: min(100vw, 420px, 75.5dvh);
-      background: #f4eff1;
-      position: relative;
-      box-shadow: 0 0 90px rgba(0, 0, 0, 0.85);
+      min-height: 100dvh;
     }
 
-    @media (max-width: 480px) {
-      .invite-shell {
-        width: 100%;
-        max-width: 420px;
-      }
+    /* ================= ROYAL OPENING OVERLAY ================= */
+    #royalOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #171016;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 1.1s ease, transform 1.1s ease;
     }
 
-    /* ================= 1. HERO OPENING ================= */
-    .hero-viewport {
+    #royalOverlay.unlocked {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .royal-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 9 / 11.92;
-      height: auto;
-      margin: 0 auto;
-      background: #b58d9d;
+      max-width: 460px;
+      height: 100dvh;
       overflow: hidden;
+      background: #241922;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 50px rgba(0,0,0,0.7);
     }
 
-    .tap-trigger {
-      position: absolute;
-      inset: 0;
-      z-index: 45;
-      cursor: pointer;
-    }
-
-    #cleanCoverImg {
+    .stage-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
-      z-index: 30;
-      transition: opacity 0.45s ease;
-      pointer-events: none;
     }
-    #cleanCoverImg.hidden {
+
+    /* Step 1: Closed Wax Seal Envelope */
+    #imgEnvelope {
+      z-index: 3;
+      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+    }
+
+    #royalOverlay.step-envelope-open #imgEnvelope {
+      transform: translateY(-105%) scale(1.03);
       opacity: 0;
     }
 
-    .video-wrapper {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      overflow: hidden;
-      background: #b58d9d;
-      transition: opacity 0.6s ease;
+    /* Step 2: Tied Ribbon -> Untied Ribbon */
+    #imgBowTied {
+      z-index: 2;
+      transition: opacity 1.3s ease, transform 1.4s ease;
     }
-    .video-wrapper.hidden {
+
+    #royalOverlay.step-ribbon-untie #imgBowTied {
       opacity: 0;
-      pointer-events: none;
+      transform: scale(1.05);
     }
 
-    #openingVideo,
-    .front-card-img {
-      position: absolute;
-      left: 0;
-      top: -16.1%;
-      width: 100%;
-      height: 134.2%;
-      object-fit: fill;
-      transform: none;
-      image-rendering: auto;
+    #imgBowUntie {
+      z-index: 1;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 1.3s ease, transform 1.4s ease;
     }
 
-    .front-card-img {
-      z-index: 10;
+    #royalOverlay.step-ribbon-untie #imgBowUntie {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    .apple-mask {
-      position: absolute;
-      top: 4px;
-      right: 10px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      z-index: 26;
-      pointer-events: none;
-      background: radial-gradient(circle, rgba(196, 159, 174, 0.96) 40%, rgba(181, 141, 157, 0.75) 70%, rgba(181, 141, 157, 0) 100%);
-      filter: blur(2.5px);
-      transition: opacity 0.6s ease;
-    }
-    .apple-mask.hidden { opacity: 0; }
-
-    .bottom-bar-mask {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 36px;
-      z-index: 26;
-      pointer-events: none;
-      background: linear-gradient(to top, #a67f8f 55%, rgba(166, 127, 143, 0.85) 75%, rgba(166, 127, 143, 0) 100%);
-      transition: opacity 0.6s ease;
-    }
-    .bottom-bar-mask.hidden { opacity: 0; }
-
-    /* Fixed floating song toggle so guest can mute/unmute anywhere in the entire card */
-    .sound-toggle {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 999;
-      background: rgba(78, 59, 70, 0.85);
-      color: #f8f2f4;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      border-radius: 22px;
-      padding: 7px 14px;
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: none;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-    .sound-toggle.visible {
-      display: inline-block;
-    }
-
-    /* ================= 2. COUNTDOWN TICKET BAND ================= */
-    .countdown-sec {
-      background: #595163;
-      padding: 40px 22px 46px;
-      text-align: center;
-      color: #f4eef0;
-    }
-    .cd-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 33px;
-      font-weight: 400;
-      letter-spacing: 0.4px;
-      color: #f3edf0;
-      margin-bottom: 24px;
-    }
-    .ticket-card {
+    /* Seal Pulse Trigger (Sits cleanly on A&S embossed seal) */
+    #sealTrigger {
       position: relative;
-      max-width: 338px;
-      margin: 0 auto;
-      padding: 19px 24px;
-      background: linear-gradient(125deg, #e7cfd8 0%, #f8edf1 42%, #dec1cc 75%, #ebd5dd 100%);
-      box-shadow: 0 10px 26px rgba(24, 18, 30, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      z-index: 10;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 240, 245, 0.65);
+      background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+      cursor: pointer;
+      animation: pulseRing 2.1s infinite ease-in-out;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+
+    #sealTrigger.hidden {
+      opacity: 0;
+      transform: scale(1.3);
+      pointer-events: none;
+    }
+
+    #tapHint {
+      position: absolute;
+      bottom: 11%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #fff6f9;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.4s ease;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 211, 218, 0.55); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 18px rgba(236, 211, 218, 0); }
+    }
+
+    /* ================= MAIN INVITATION APP ================= */
+    .app-container {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-plum);
+      min-height: 100dvh;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+      overflow-x: hidden;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    body:not(.locked) .app-container {
+      opacity: 1;
+    }
+
+    /* Hero Main Card */
+    .hero-card {
+      position: relative;
+      width: 100%;
+      background: #241922;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Shared Lower Sections Background */
+    .lower-sections {
+      background: linear-gradient(180deg, rgba(46, 35, 45, 0.92), rgba(34, 24, 33, 0.97)), url('./card-bg.jpeg') center/cover no-repeat;
+      padding: 36px 22px 60px;
+      text-align: center;
+    }
+
+    .section-block {
+      margin-bottom: 42px;
+    }
+
+    .serif-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .serif-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    /* Countdown Ticket */
+    .countdown-ticket {
+      background: linear-gradient(135deg, #f3dce2, #e5c3cd);
+      color: #3a2530;
+      border-radius: 10px;
+      padding: 18px 10px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      align-items: center;
-      gap: 4px;
+      gap: 6px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.28);
     }
-    .ticket-card::before, .ticket-card::after {
+
+    .countdown-ticket::before,
+    .countdown-ticket::after {
       content: '';
       position: absolute;
       top: 50%;
-      width: 24px;
-      height: 24px;
+      width: 18px;
+      height: 18px;
+      background: #332631;
       border-radius: 50%;
-      background: #595163;
       transform: translateY(-50%);
     }
-    .ticket-card::before { left: -12px; }
-    .ticket-card::after  { right: -12px; }
-    .cd-cell { text-align: center; }
+    .countdown-ticket::before { left: -9px; }
+    .countdown-ticket::after { right: -9px; }
+
     .cd-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 31px;
-      font-weight: 500;
-      line-height: 1;
-      color: #463744;
-    }
-    .cd-lbl {
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 7.5px;
-      font-weight: 500;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: #6b5968;
-      margin-top: 6px;
-    }
-    .save-date-btn {
-      display: inline-block;
-      margin-top: 26px;
-      background: none;
-      border: none;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 800;
-      font-size: 28px;
-      color: #f4eef1;
-      cursor: pointer;
-      letter-spacing: 0.3px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
     }
 
-    /* ================= 3. MOTHER-OF-PEARL & SCRATCH TO REVEAL ================= */
-    .scratch-sec {
-      position: relative;
-      min-height: 460px;
-      padding: 50px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background-color: #ccaab7;
-      background-image:
-        radial-gradient(ellipse 140% 65% at 22% 18%, rgba(255, 247, 250, 0.9) 0%, rgba(235, 206, 217, 0.35) 45%, transparent 72%),
-        radial-gradient(ellipse 130% 60% at 78% 46%, rgba(255, 245, 248, 0.85) 0%, rgba(196, 155, 171, 0.45) 50%, transparent 75%),
-        radial-gradient(ellipse 140% 65% at 28% 82%, rgba(255, 246, 249, 0.88) 0%, rgba(186, 143, 160, 0.4) 48%, transparent 74%),
-        linear-gradient(155deg, #dfc2cd 0%, #b48a9b 34%, #e3c8d2 66%, #a67b8d 100%);
-    }
-    .scratch-sec::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: repeating-radial-gradient(circle at -20% 35%, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.02) 28px, rgba(138,96,113,0.12) 56px);
-      pointer-events: none;
-    }
-    .pearl-rail {
-      position: absolute;
-      top: 0; bottom: 0; width: 14px;
-      background: linear-gradient(90deg, #9a7081 0%, #e7ccd6 50%, #8f6576 100%);
-      box-shadow: 0 2px 8px rgba(68, 41, 52, 0.35);
-      z-index: 2;
-    }
-    .pearl-rail::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle at 42% 38%, #ffffff 0%, #f3dfe6 35%, #b38999 68%, #7d5565 76%, transparent 80%);
-      background-size: 14px 13px;
-      background-repeat: repeat-y;
-    }
-    .pearl-rail.left  { left: 16px; }
-    .pearl-rail.right { right: 16px; }
-
-    .cameo-outer-ring {
-      position: relative;
-      z-index: 3;
-      width: 224px;
-      height: 294px;
-      border-radius: 50%;
-      padding: 13px;
-      background: linear-gradient(145deg, #f3dfe6 0%, #b4899a 50%, #896070 100%);
-      box-shadow: 0 14px 30px rgba(62,34,46,0.38), inset 0 2px 3px rgba(255,255,255,0.85), inset 0 -3px 6px rgba(95,58,73,0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .oval-pearls-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 5;
-    }
-    .cameo-inner-oval {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 32%, #fcf5f7 0%, #ead6de 65%, #cfaab8 100%);
-      box-shadow: inset 0 4px 12px rgba(74, 43, 56, 0.25);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-    .secret-date-box { padding: 16px; user-select: none; }
-    .secret-day { font-family: 'Montserrat', Arial, sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 3px; color: #7b5d6b; }
-    .secret-num { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 54px; line-height: 1.05; color: #4f3a44; margin: 6px 0; }
-    .secret-mon { font-family: 'Montserrat', Arial, sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 3px; color: #7b5d6b; }
-    .secret-yr  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #4f3a44; margin-top: 4px; }
-
-    #scratchFoil {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      cursor: grab;
-      touch-action: none;
-      z-index: 4;
-      transition: opacity 0.65s ease;
-    }
-    #scratchFoil.revealed { opacity: 0; pointer-events: none; }
-
-    /* ================= 4. FORMAL NIKAH INVITATION ================= */
-    .invite-msg-sec {
-      background: #f4eff1;
-      padding: 54px 28px 42px;
-      text-align: center;
-      color: #4f3b45;
-    }
-    .floral-crest { width: 82px; height: 58px; margin: 0 auto 14px; display: block; }
-    .arabic-salam { font-family: 'Amiri', serif; font-size: 24px; color: #543e49; margin-bottom: 18px; letter-spacing: 0.4px; }
-    .invite-copy {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 16px;
-      line-height: 1.65;
-      color: #5e4954;
-      max-width: 318px;
-      margin: 0 auto;
-    }
-    .couple-block { margin: 26px 0 22px; }
-    .person-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 800;
-      font-size: 29px;
-      color: #7c566b;
-      line-height: 1.15;
-    }
-    .parents-line { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 14px; color: #6b5460; margin-top: 4px; }
-    .amp-symbol { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 800; font-size: 18px; color: #7c566b; margin: 9px 0; }
-    .names-caps {
-      font-family: 'Montserrat', Arial, sans-serif;
+    .cd-label {
       font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 2.8px;
-      color: #7d6471;
-      margin: 18px 0 14px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.85;
+      font-weight: 600;
     }
-    .divider-diamond {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 14px auto;
-      width: 140px;
-    }
-    .divider-diamond::before, .divider-diamond::after { content: ''; flex: 1; height: 1px; background: #cbb6c0; }
-    .divider-diamond span { width: 6px; height: 6px; background: #7c566b; transform: rotate(45deg); }
-    .divider-diamond.light::before, .divider-diamond.light::after { background: rgba(244, 238, 240, 0.35); }
-    .divider-diamond.light span { background: #f4eef0; }
-    .dua-lines {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 15.5px;
-      line-height: 1.65;
-      color: #5e4954;
-      max-width: 315px;
-      margin: 14px auto 0;
+
+    /* Scratch to Reveal Card */
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f7e7ec, #e8c7d1);
+      color: #35212c;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    /* ================= 5. THE CELEBRATIONS ================= */
-    .celebrations-sec {
-      background: #f4eff1;
-      padding: 24px 26px 52px;
-      text-align: center;
-      color: #4f3b45;
-    }
-    .sec-heading {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 32px;
-      font-weight: 400;
-      letter-spacing: 0.3px;
-      color: #4b3a44;
-      margin-bottom: 14px;
-    }
-    .palace-etching-wrap {
-      width: 280px;
-      max-width: 90%;
-      margin: 0 auto 26px;
-      position: relative;
-    }
-    .palace-sketch { width: 100%; height: auto; display: block; }
-    .event-item { padding: 28px 4px; border-top: 1px solid #dfd1d7; }
-    .event-item:first-of-type { border-top: none; padding-top: 6px; }
-    .event-tag {
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      color: #7d6471;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .event-venue {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 800;
-      font-size: 27px;
-      line-height: 1.15;
-      color: #825c71;
-      margin-bottom: 10px;
-    }
-    .event-addr {
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 8px;
-      font-weight: 500;
-      letter-spacing: 2.2px;
-      line-height: 1.6;
-      color: #6d5662;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .event-date { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17.5px; font-weight: 500; color: #4f3b45; }
-    .event-time { font-family: 'Montserrat', Arial, sans-serif; font-size: 8.5px; font-weight: 500; letter-spacing: 2px; color: #6f5864; margin-top: 4px; }
-    .event-note {
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 1.8px;
-      color: #6d5662;
-      margin-top: 10px;
-      text-transform: uppercase;
-    }
-
-    .map-btn-row { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 10px; margin-top: 18px; }
-    .double-box-btn {
-      position: relative;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 13px 10px;
-      border: 1px solid #bfb0b7;
-      outline: 1px solid #bfb0b7;
-      outline-offset: -4px;
-      background: transparent;
-      text-decoration: none;
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 8px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: #54424c;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-    .double-box-btn:hover { background: rgba(100, 89, 110, 0.06); }
-
-    .double-box-dark {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
-      padding: 14px 28px;
-      background: #4e3b46;
-      border: 1px solid #4e3b46;
-      outline: 1px solid rgba(244, 239, 241, 0.55);
-      outline-offset: -4px;
-      color: #f4eff1;
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 2.3px;
-      text-transform: uppercase;
-      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.4);
+      user-select: none;
     }
 
-    /* ================= 6. YOUR PRESENCE IS OUR PRESENT ================= */
-    .presence-sec { background: #595163; padding: 46px 26px 36px; display: flex; justify-content: center; }
-    .presence-card {
-      width: 100%;
-      max-width: 334px;
-      padding: 36px 26px 42px;
+    .scratch-secret {
+      padding: 12px;
       text-align: center;
-      background: #f5eff1;
-      border: 7px solid transparent;
-      border-image: linear-gradient(135deg, #dec6d0 0%, #f7eef2 45%, #c9aeb9 75%, #ead7df 100%) 1;
-      box-shadow: 0 16px 34px rgba(20, 14, 26, 0.35);
     }
-    .gift-sketch-svg { width: 82px; height: 82px; margin: 0 auto 14px; display: block; }
-    .presence-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-weight: 800;
-      font-size: 31px;
-      line-height: 1.15;
-      color: #4f3b45;
-      margin-bottom: 16px;
-    }
-    .presence-sub { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15.5px; line-height: 1.55; color: #65505b; }
 
-    /* ================= 7. KINDLY REPLY / WILL YOU JOIN US ================= */
-    .rsvp-sec { background: #595163; padding: 18px 28px 56px; color: #f4eef0; text-align: center; }
-    .rsvp-envelope-svg { width: 78px; height: 66px; margin: 0 auto 10px; display: block; }
-    .rsvp-kicker {
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 8.5px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      color: #dfd4dc;
-      text-transform: uppercase;
-    }
-    .rsvp-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 33px; font-weight: 400; color: #f7f2f4; margin: 6px 0 8px; }
-    .rsvp-form { text-align: left; margin-top: 22px; }
-    .field-lbl { display: block; font-family: 'Montserrat', Arial, sans-serif; font-size: 10px; font-weight: 500; color: #ede4e8; margin-bottom: 8px; }
-    .rsvp-input, .rsvp-textarea {
-      width: 100%;
-      padding: 13px 14px;
-      background: rgba(255, 255, 255, 0.32);
-      border: none;
-      color: #ffffff;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 16px;
-      outline: none;
-      margin-bottom: 16px;
-    }
-    .rsvp-input::placeholder, .rsvp-textarea::placeholder { color: rgba(244, 238, 240, 0.65); }
-    .rsvp-toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-    .rsvp-choice {
-      padding: 12px 8px;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #f3edf0;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 15.5px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .rsvp-choice.active { background: rgba(255, 255, 255, 0.16); border-color: #f4eef0; font-weight: 600; }
-    .send-reply-btn {
-      width: 100%;
-      padding: 14px;
-      background: #e5ced8;
-      border: none;
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 2.8px;
-      color: #4c3943;
-      text-transform: uppercase;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-    .rsvp-status { margin-top: 12px; font-size: 14.5px; color: #f8e5ec; text-align: center; min-height: 20px; }
-
-    /* ================= 8. DUAS, A PRAYER & 3D A&S COIN SEAL ================= */
-    .duas-sec { background: #f4eff1; padding: 50px 28px 58px; text-align: center; color: #4f3b45; }
-    .write-wish-btn {
-      margin-top: 18px;
-      padding: 13px 30px;
-      background: #7c576b;
-      color: #f8f2f4;
-      border: none;
-      font-family: 'Montserrat', Arial, sans-serif;
-      font-size: 8.5px;
-      font-weight: 600;
+    .scratch-secret .day {
+      font-size: 11px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
+      color: #7d5263;
+      font-weight: 600;
+    }
+
+    .scratch-secret .date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .scratch-secret .sub {
+      font-size: 12px;
+      color: #5b3b49;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* Event Cards */
+    .event-card {
+      background: rgba(255, 240, 245, 0.08);
+      border: 1px solid rgba(236, 211, 218, 0.25);
+      border-radius: 14px;
+      padding: 20px 16px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .event-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      color: var(--blush-soft);
+      margin-bottom: 6px;
+    }
+
+    .event-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .map-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--blush);
+      color: #2c1b24;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    /* RSVP Form */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .rsvp-form input, .rsvp-form select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(236, 211, 218, 0.35);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .rsvp-form select option {
+      background: #2b1e29;
+      color: #fff;
+    }
+
+    .rsvp-btn {
+      margin-top: 4px;
+      padding: 14px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f0d4dc, #d6a4b3);
+      color: #2a1821;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
       cursor: pointer;
     }
-    .wish-sub { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 15px; color: #7c6470; margin-top: 16px; }
-    .wish-box-wrap { display: none; margin: 18px auto 0; max-width: 310px; }
-    .wish-box-wrap.open { display: block; }
-    .wish-input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbb6c0;
-      background: #ffffff;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 15px;
-      color: #4f3b45;
-      margin-bottom: 8px;
-    }
-    .wishes-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .wish-card {
-      background: #efe5e9;
-      padding: 12px 14px;
-      border-left: 2px solid #7c576b;
-      text-align: left;
-      font-size: 14.5px;
-      color: #4f3b45;
-    }
-    .prayer-block { margin-top: 52px; padding-top: 12px; }
-    .arabic-dua { font-family: 'Amiri', serif; font-size: 25px; line-height: 1.85; color: #7c576b; margin: 18px 0 18px; direction: rtl; }
-    .prayer-trans { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15.5px; line-height: 1.65; color: #65505b; max-width: 300px; margin: 0 auto; }
 
-    .footer-seal { margin-top: 48px; }
-    .wax-coin-3d {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 16px;
-      border-radius: 52% 48% 51% 49% / 49% 52% 48% 51%;
-      background: radial-gradient(circle at 32% 28%, #f3dfe6 0%, #cfaab8 35%, #a87e8f 72%, #865e6e 100%);
-      box-shadow: 0 10px 22px rgba(68, 41, 52, 0.28), inset 0 3px 6px rgba(255, 255, 255, 0.78), inset 0 -4px 8px rgba(74, 43, 56, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    /* Floating Song Pill */
+    #songBtn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 9000;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 211, 218, 0.45);
+      background: rgba(36, 25, 34, 0.88);
+      color: var(--blush-soft);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
     }
-    .wax-coin-3d::before {
-      content: '';
-      position: absolute;
-      inset: 10px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 65% 70%, #e4cbd4 0%, #b78e9e 55%, #936a7a 100%);
-      box-shadow: inset 0 3px 6px rgba(70, 40, 52, 0.52), 0 1px 2px rgba(255, 255, 255, 0.65);
-    }
-    .wax-coin-3d span {
-      position: relative;
-      z-index: 2;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: #a98292;
-      text-shadow: -0.7px -0.7px 0.8px rgba(62, 35, 46, 0.65), 0.8px 0.8px 0.8px rgba(255, 245, 248, 0.85);
-    }
-    .footer-names { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 800; font-size: 30px; color: #7c566b; line-height: 1.15; }
-    .footer-date { font-family: 'Montserrat', Arial, sans-serif; font-size: 9px; font-weight: 600; letter-spacing: 3px; color: #6d5662; margin-top: 8px; }
   </style>
-<style>video { object-fit: cover !important; transform: scale(1.16) !important; transform-origin: center top !important; }</style>
 </head>
-<body>
+<body class="locked">
 
+  <!-- Background Audio -->
+  <audio id="bgSong" src="./song.mpeg" loop preload="auto"></audio>
 
-
-
-
-
-
-  <div class="invite-shell">
-
-    <!-- ================= 1. HERO OPENING ================= -->
-    <section class="hero-viewport">
-      <div class="tap-trigger" id="tapTrigger" onclick="startVideoOpening()"></div>
-
-      <img src="envelope.jpeg" alt="" id="cleanCoverImg" />
-
-      <div class="video-wrapper" id="videoWrapper">
-        <video id="openingVideo" playsinline preload="auto" loop muted playsinline webkit-playsinline preload="auto">
-          <source src="opening-final.mp4" type="video/mp4" />
-          <source src="opening-web.mp4" type="video/mp4" />
-          <source src="opening.mp4" type="video/mp4" />
-        </video>
-      </div>
-
-      <div class="apple-mask" id="appleMask"></div>
-      <div class="bottom-bar-mask" id="bottomBarMask"></div>
-
-      <img src="card-main.jpeg" alt="" class="front-card-img" id="frontCardImg" />
-    </section>
-
-    <!-- ================= 2. COUNTDOWN TICKET BAND ================= -->
-    <section class="countdown-sec">
-      <h2 class="cd-title">Counting down</h2>
-      <div class="ticket-card">
-        <div class="cd-cell"><div class="cd-num" id="cdDays">32</div><div class="cd-lbl">Days</div></div>
-        <div class="cd-cell"><div class="cd-num" id="cdHours">18</div><div class="cd-lbl">Hours</div></div>
-        <div class="cd-cell"><div class="cd-num" id="cdMins">04</div><div class="cd-lbl">Minutes</div></div>
-        <div class="cd-cell"><div class="cd-num" id="cdSecs">40</div><div class="cd-lbl">Seconds</div></div>
-      </div>
-      <button class="save-date-btn" onclick="saveNikahDate()">Save the date</button>
-    </section>
-
-    <!-- ================= 3. MOTHER-OF-PEARL & SCRATCH TO REVEAL ================= -->
-    <section class="scratch-sec">
-      <div class="pearl-rail left"></div>
-      <div class="pearl-rail right"></div>
-
-      <div class="cameo-outer-ring">
-        <svg class="oval-pearls-svg" viewBox="0 0 224 294" id="ovalPearlsSvg">
-          <defs>
-            <radialGradient id="bead3d" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="45%" stop-color="#f2dde4"/>
-              <stop offset="85%" stop-color="#a87e8f"/>
-              <stop offset="100%" stop-color="#765060"/>
-            </radialGradient>
-          </defs>
-        </svg>
-
-        <div class="cameo-inner-oval">
-          <div class="secret-date-box">
-            <div class="secret-day">TUESDAY</div>
-            <div class="secret-num">29</div>
-            <div class="secret-mon">DECEMBER</div>
-            <div class="secret-yr">2026</div>
-          </div>
-          <canvas id="scratchFoil" width="224" height="294"></canvas>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 4. FORMAL NIKAH INVITATION ================= -->
-    <section class="invite-msg-sec">
-      <svg class="floral-crest" viewBox="0 0 120 84" fill="none" stroke="#6c525f" stroke-width="1.15" stroke-linecap="round">
-        <circle cx="60" cy="40" r="11" fill="#efe4e8"/>
-        <path d="M54 37 C57 31, 63 31, 66 37 C63 43, 57 43, 54 37 Z"/>
-        <path d="M52 42 C56 48, 64 48, 68 42"/>
-        <path d="M56 32 C60 28, 64 32, 64 35"/>
-        <ellipse cx="42" cy="45" rx="6" ry="4.5" transform="rotate(-22 42 45)" fill="#efe4e8"/>
-        <ellipse cx="78" cy="45" rx="6" ry="4.5" transform="rotate(22 78 45)" fill="#efe4e8"/>
-        <path d="M60 51 C56 62, 46 68, 34 70"/>
-        <path d="M60 51 C64 62, 74 68, 86 70"/>
-        <path d="M47 41 C36 32, 24 31, 16 35 C24 39, 34 42, 44 43 Z" fill="#e8d9df" fill-opacity="0.6"/>
-        <path d="M73 41 C84 32, 96 31, 104 35 C96 39, 86 42, 76 43 Z" fill="#e8d9df" fill-opacity="0.6"/>
-        <path d="M50 32 C42 22, 32 18, 24 20 C31 26, 39 30, 48 34 Z"/>
-        <path d="M70 32 C78 22, 88 18, 96 20 C89 26, 81 30, 72 34 Z"/>
-        <path d="M44 50 C34 52, 24 56, 18 62 C27 61, 36 57, 45 52 Z"/>
-        <path d="M76 50 C86 52, 96 56, 102 62 C93 61, 84 57, 75 52 Z"/>
-      </svg>
-
-      <div class="arabic-salam">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</div>
-
-      <p class="invite-copy">
-        With the blessings of Allah (SWT) and the duas of our beloved families, we cordially invite you to celebrate the blessed union of
-      </p>
-
-      <div class="couple-block">
-        <div class="person-name">Arish Khan</div>
-        <div class="parents-line">Son of Mr. Mohd. Akil Khan &amp; Mrs. Rubina Khan</div>
-
-        <div class="amp-symbol">&amp;</div>
-
-        <div class="person-name">Saman Khan</div>
-        <div class="parents-line">Daughter of Mr. Mohd. Shahid Khan &amp; Mrs. Tarannum Khan</div>
-      </div>
-
-      <div class="names-caps">ARISH KHAN &amp; SAMAN KHAN</div>
-      <div class="divider-diamond"><span></span></div>
-
-      <div class="dua-lines">
-        <p>As they begin their beautiful journey of love, faith and togetherness through Nikah.</p>
-        <p>Your gracious presence and heartfelt duas will make this blessed occasion even more special.</p>
-        <p>May Allah (SWT) bless the couple with endless love, happiness, peace and barakah, and unite their hearts in faith and mercy. Ameen.</p>
-      </div>
-    </section>
-
-    <!-- ================= 5. THE CELEBRATIONS ================= -->
-    <section class="celebrations-sec">
-      <h2 class="sec-heading">The celebrations</h2>
-
-      <div class="palace-etching-wrap">
-        <svg class="palace-sketch" viewBox="0 0 380 185" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="stoneLight" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f7f1f3"/>
-              <stop offset="100%" stop-color="#e5d7dc"/>
-            </linearGradient>
-            <linearGradient id="stoneShadow" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#bba6af"/>
-              <stop offset="50%" stop-color="#d8c6ce"/>
-              <stop offset="100%" stop-color="#ae98a2"/>
-            </linearGradient>
-            <linearGradient id="archRecess" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#5a4550"/>
-              <stop offset="45%" stop-color="#8b737f"/>
-              <stop offset="100%" stop-color="#cbb7bf"/>
-            </linearGradient>
-            <linearGradient id="foliageDark" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7c6571"/>
-              <stop offset="100%" stop-color="#4e3b45"/>
-            </linearGradient>
-            <pattern id="fineHatch" width="2.5" height="2.5" patternUnits="userSpaceOnUse">
-              <line x1="0" y1="0" x2="0" y2="2.5" stroke="#5c4752" stroke-width="0.45" stroke-opacity="0.55"/>
-            </pattern>
-            <pattern id="crossHatch" width="3" height="3" patternUnits="userSpaceOnUse">
-              <line x1="0" y1="0" x2="3" y2="3" stroke="#5c4752" stroke-width="0.4" stroke-opacity="0.45"/>
-              <line x1="3" y1="0" x2="0" y2="3" stroke="#5c4752" stroke-width="0.4" stroke-opacity="0.35"/>
-            </pattern>
-          </defs>
-
-          <ellipse cx="190" cy="164" rx="168" ry="6" fill="#cbb6bf" fill-opacity="0.45"/>
-          <line x1="16" y1="162" x2="364" y2="162" stroke="#5d4752" stroke-width="1"/>
-          <line x1="42" y1="166" x2="338" y2="166" stroke="#8b7480" stroke-width="0.6"/>
-
-          <polygon points="146,32 190,15 234,32" fill="url(#stoneShadow)" stroke="#4f3b45" stroke-width="0.9"/>
-          <line x1="190" y1="8" x2="190" y2="15" stroke="#4f3b45" stroke-width="0.9"/>
-          <circle cx="190" cy="14" r="1.5" fill="#4f3b45"/>
-          <rect x="148" y="32" width="84" height="17" fill="url(#stoneLight)" stroke="#4f3b45" stroke-width="0.85"/>
-          <path d="M156 49 V39 A4 4 0 0 1 164 39 V49 Z" fill="url(#archRecess)" stroke="#4f3b45" stroke-width="0.7"/>
-          <path d="M170 49 V39 A4 4 0 0 1 178 39 V49 Z" fill="url(#archRecess)" stroke="#4f3b45" stroke-width="0.7"/>
-          <path d="M186 49 V39 A4 4 0 0 1 194 39 V49 Z" fill="url(#archRecess)" stroke="#4f3b45" stroke-width="0.7"/>
-          <path d="M202 49 V39 A4 4 0 0 1 210 39 V49 Z" fill="url(#archRecess)" stroke="#4f3b45" stroke-width="0.7"/>
-          <path d="M216 49 V39 A4 4 0 0 1 224 39 V49 Z" fill="url(#archRecess)" stroke="#4f3b45" stroke-width="0.7"/>
-
-          <rect x="86" y="49" width="208" height="6" fill="url(#stoneShadow)" stroke="#4f3b45" stroke-width="0.85"/>
-          <line x1="82" y1="55" x2="298" y2="55" stroke="#4f3b45" stroke-width="1.1"/>
-          <path d="M92 49 V55 M98 49 V55 M104 49 V55 M110 49 V55 M116 49 V55 M122 49 V55 M128 49 V55 M134 49 V55 M140 49 V55 M146 49 V55 M152 49 V55 M158 49 V55 M164 49 V55 M170 49 V55 M176 49 V55 M182 49 V55 M188 49 V55 M194 49 V55 M200 49 V55 M206 49 V55 M212 49 V55 M218 49 V55 M224 49 V55 M230 49 V55 M236 49 V55 M242 49 V55 M248 49 V55 M254 49 V55 M260 49 V55 M266 49 V55 M272 49 V55 M278 49 V55 M284 49 V55 M290 49 V55" stroke="#4f3b45" stroke-width="0.55"/>
-          <path d="M88 49 L86 44 L90 44 Z M148 49 L146 44 L150 44 Z M232 49 L230 44 L234 44 Z M292 49 L290 44 L294 44 Z" fill="#68515d"/>
-
-          <rect x="90" y="55" width="200" height="48" fill="url(#stoneLight)" stroke="#4f3b45" stroke-width="0.9"/>
-          <rect x="90" y="55" width="62" height="48" fill="url(#fineHatch)" opacity="0.35"/>
-          <rect x="228" y="55" width="62" height="48" fill="url(#fineHatch)" opacity="0.35"/>
-
-          <polygon points="152,55 190,42 228,55" fill="#ede2e6" stroke="#4f3b45" stroke-width="0.9"/>
-          <polygon points="160,54 190,45 220,54" fill="url(#fineHatch)" stroke="#6c5460" stroke-width="0.5"/>
-          <rect x="154" y="55" width="72" height="48" fill="#f5eef0" stroke="#4f3b45" stroke-width="0.85"/>
-
-          <g stroke="#4f3b45" stroke-width="0.75">
-            <path d="M100 94 V71 A6.5 6.5 0 0 1 113 71 V94 Z" fill="url(#archRecess)"/>
-            <path d="M119 94 V71 A6.5 6.5 0 0 1 132 71 V94 Z" fill="url(#archRecess)"/>
-            <path d="M138 94 V71 A5.5 5.5 0 0 1 149 71 V94 Z" fill="url(#archRecess)"/>
-            <path d="M161 96 V69 A6 6 0 0 1 173 69 V96 Z" fill="url(#archRecess)"/>
-            <path d="M184 96 V68 A6 6 0 0 1 196 68 V96 Z" fill="url(#archRecess)"/>
-            <path d="M207 96 V69 A6 6 0 0 1 219 69 V96 Z" fill="url(#archRecess)"/>
-            <path d="M231 94 V71 A5.5 5.5 0 0 1 242 71 V94 Z" fill="url(#archRecess)"/>
-            <path d="M248 94 V71 A6.5 6.5 0 0 1 261 71 V94 Z" fill="url(#archRecess)"/>
-            <path d="M267 94 V71 A6.5 6.5 0 0 1 280 71 V94 Z" fill="url(#archRecess)"/>
-          </g>
-          <g stroke="#4f3b45" stroke-width="0.8" fill="#f7f1f3">
-            <rect x="156" y="61" width="3" height="36"/>
-            <rect x="176" y="61" width="3.5" height="36"/>
-            <rect x="200.5" y="61" width="3.5" height="36"/>
-            <rect x="221" y="61" width="3" height="36"/>
-          </g>
-
-          <rect x="85" y="103" width="210" height="4.5" fill="url(#stoneShadow)" stroke="#4f3b45" stroke-width="0.85"/>
-
-          <rect x="90" y="107.5" width="200" height="44.5" fill="url(#stoneLight)" stroke="#4f3b45" stroke-width="0.9"/>
-          <rect x="90" y="107.5" width="200" height="10" fill="url(#fineHatch)" opacity="0.3"/>
-
-          <g stroke="#4f3b45" stroke-width="0.75">
-            <path d="M100 146 V122 A6.5 6.5 0 0 1 113 122 V146 Z" fill="url(#archRecess)"/>
-            <path d="M119 146 V122 A6.5 6.5 0 0 1 132 122 V146 Z" fill="url(#archRecess)"/>
-            <path d="M138 146 V122 A5.5 5.5 0 0 1 149 122 V146 Z" fill="url(#archRecess)"/>
-            <path d="M161 146 V120 A6 6 0 0 1 173 120 V146 Z" fill="url(#archRecess)"/>
-            <path d="M184 146 V119 A6 6 0 0 1 196 119 V146 Z" fill="url(#archRecess)"/>
-            <path d="M207 146 V120 A6 6 0 0 1 219 120 V146 Z" fill="url(#archRecess)"/>
-            <path d="M231 146 V122 A5.5 5.5 0 0 1 242 122 V146 Z" fill="url(#archRecess)"/>
-            <path d="M248 146 V122 A6.5 6.5 0 0 1 261 122 V146 Z" fill="url(#archRecess)"/>
-            <path d="M267 146 V122 A6.5 6.5 0 0 1 280 122 V146 Z" fill="url(#archRecess)"/>
-          </g>
-          <g stroke="#4f3b45" stroke-width="0.8" fill="#f7f1f3">
-            <rect x="156" y="112" width="3" height="34"/>
-            <rect x="176" y="112" width="3.5" height="34"/>
-            <rect x="200.5" y="112" width="3.5" height="34"/>
-            <rect x="221" y="112" width="3" height="34"/>
-          </g>
-
-          <rect x="82" y="152" width="216" height="10" fill="url(#stoneShadow)" stroke="#4f3b45" stroke-width="0.85"/>
-          <rect x="82" y="152" width="216" height="10" fill="url(#fineHatch)" opacity="0.4"/>
-          <polygon points="160,145 220,145 236,162 144,162" fill="#f4ecef" stroke="#4f3b45" stroke-width="0.9"/>
-          <line x1="157" y1="148.5" x2="223" y2="148.5" stroke="#4f3b45" stroke-width="0.65"/>
-          <line x1="154" y1="152" x2="226" y2="152" stroke="#4f3b45" stroke-width="0.65"/>
-          <line x1="151" y1="155.5" x2="229" y2="155.5" stroke="#4f3b45" stroke-width="0.65"/>
-          <line x1="147" y1="159" x2="233" y2="159" stroke="#4f3b45" stroke-width="0.65"/>
-          <polygon points="154,142 160,142 144,162 138,162" fill="#d8c6ce" stroke="#4f3b45" stroke-width="0.8"/>
-          <polygon points="220,142 226,142 242,162 236,162" fill="#d8c6ce" stroke="#4f3b45" stroke-width="0.8"/>
-          <rect x="136" y="156" width="5" height="6" fill="#cbb7bf" stroke="#4f3b45" stroke-width="0.75"/>
-          <rect x="239" y="156" width="5" height="6" fill="#cbb7bf" stroke="#4f3b45" stroke-width="0.75"/>
-
-          <g stroke="#4a3741" stroke-linecap="round">
-            <path d="M40 162 C33 132, 35 104, 41 92 C47 104, 49 132, 42 162 Z" fill="url(#foliageDark)" stroke-width="0.8"/>
-            <path d="M27 162 C22 140, 24 118, 29 108 C33 118, 35 140, 31 162 Z" fill="url(#crossHatch)" stroke-width="0.75"/>
-            <path d="M62 162 Q57 122 63 84" stroke-width="2.1" fill="none"/>
-            <path d="M60 152 L63 151 M59 140 L62 139 M59 128 L62 127 M60 116 L63 115 M61 104 L64 103 M62 93 L64 92" stroke-width="0.65"/>
-            <path d="M63 84 C44 74, 30 82, 22 92 M63 84 C46 66, 30 68, 20 75 M63 84 C52 60, 40 58, 32 62" stroke-width="1" fill="none"/>
-            <path d="M63 84 C80 74, 92 82, 98 92 M63 84 C78 66, 90 68, 97 75 M63 84 C70 60, 80 58, 86 62" stroke-width="1" fill="none"/>
-            <path d="M30 82 L26 88 M38 78 L34 85 M46 76 L43 83 M54 78 L52 84 M72 78 L74 84 M80 76 L83 83 M88 79 L92 86" stroke-width="0.65"/>
-            <path d="M20 162 C22 148, 38 146, 46 153 C54 145, 74 146, 82 162 Z" fill="url(#foliageDark)" stroke-width="0.8"/>
-          </g>
-
-          <g stroke="#4a3741" stroke-linecap="round">
-            <path d="M340 162 C333 132, 335 104, 341 92 C347 104, 349 132, 342 162 Z" fill="url(#foliageDark)" stroke-width="0.8"/>
-            <path d="M353 162 C348 140, 350 118, 355 108 C359 118, 361 140, 357 162 Z" fill="url(#crossHatch)" stroke-width="0.75"/>
-            <path d="M318 162 Q323 122 317 84" stroke-width="2.1" fill="none"/>
-            <path d="M317 152 L320 151 M318 140 L321 139 M318 128 L321 127 M317 116 L320 115 M316 104 L319 103 M316 93 L318 92" stroke-width="0.65"/>
-            <path d="M317 84 C300 74, 288 82, 282 92 M317 84 C302 66, 290 68, 283 75 M317 84 C310 60, 300 58, 294 62" stroke-width="1" fill="none"/>
-            <path d="M317 84 C336 74, 350 82, 358 92 M317 84 C334 66, 350 68, 360 75 M317 84 C328 60, 340 58, 348 62" stroke-width="1" fill="none"/>
-            <path d="M290 79 L286 86 M298 76 L295 83 M306 78 L304 84 M326 78 L328 84 M334 76 L337 83 M342 78 L346 85 M350 82 L354 88" stroke-width="0.65"/>
-            <path d="M298 162 C306 146, 326 145, 334 153 C342 146, 358 148, 360 162 Z" fill="url(#foliageDark)" stroke-width="0.8"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Event 1: Mehendi -->
-      <div class="event-item">
-        <div class="event-tag">MEHENDI</div>
-        <div class="event-venue">Mukundra<br>Resort Jhalawar</div>
-        <div class="event-addr">JHALAWAR, RAJASTHAN, INDIA</div>
-        <div class="event-date">Monday, 28 December 2026</div>
-        <div class="event-time">2:00 PM</div>
-        <div class="map-btn-row">
-          <a class="double-box-btn" href="https://share.google/pst8SvbQmeFFlbqEI" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-            GOOGLE MAPS
-          </a>
-          <a class="double-box-btn" href="https://waze.com/ul?q=Mukundra+Resort+Jhalawar" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-            WAZE
-          </a>
-        </div>
-      </div>
-
-      <!-- Event 2: Haldi -->
-      <div class="event-item">
-        <div class="event-tag">HALDI</div>
-        <div class="event-venue">Mukundra<br>Resort Jhalawar</div>
-        <div class="event-addr">JHALAWAR, RAJASTHAN, INDIA</div>
-        <div class="event-date">Monday, 28 December 2026</div>
-        <div class="event-time">7:00 PM</div>
-        <div class="map-btn-row">
-          <a class="double-box-btn" href="https://share.google/pst8SvbQmeFFlbqEI" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-            GOOGLE MAPS
-          </a>
-          <a class="double-box-btn" href="https://waze.com/ul?q=Mukundra+Resort+Jhalawar" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-            WAZE
-          </a>
-        </div>
-      </div>
-
-      <!-- Event 3: Baraat -->
-      <div class="event-item">
-        <div class="event-tag">BARAAT</div>
-        <div class="event-venue">Mukundra<br>Resort Jhalawar</div>
-        <div class="event-addr">JHALAWAR, RAJASTHAN, INDIA</div>
-        <div class="event-date">Tuesday, 29 December 2026</div>
-        <div class="event-time">7:30 PM</div>
-        <div class="map-btn-row">
-          <a class="double-box-btn" href="https://share.google/pst8SvbQmeFFlbqEI" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-            GOOGLE MAPS
-          </a>
-          <a class="double-box-btn" href="https://waze.com/ul?q=Mukundra+Resort+Jhalawar" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-            WAZE
-          </a>
-        </div>
-      </div>
-
-      <!-- Event 4: Nikah -->
-      <div class="event-item">
-        <div class="event-tag">NIKAH</div>
-        <div class="event-venue">Mukundra<br>Resort Jhalawar</div>
-        <div class="event-addr">JHALAWAR, RAJASTHAN, INDIA</div>
-        <div class="event-date">Tuesday, 29 December 2026</div>
-        <div class="event-note">AFTER NAMAZ-E-ISHA</div>
-        <div class="map-btn-row">
-          <a class="double-box-btn" href="https://share.google/pst8SvbQmeFFlbqEI" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-            GOOGLE MAPS
-          </a>
-          <a class="double-box-btn" href="https://waze.com/ul?q=Mukundra+Resort+Jhalawar" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-            WAZE
-          </a>
-        </div>
-      </div>
-
-      <!-- Event 5: Reception -->
-      <div class="event-item">
-        <div class="event-tag">RECEPTION</div>
-        <div class="event-venue">Mishtten Club &amp;<br>Resort</div>
-        <div class="event-addr">JHALAWAR, RAJASTHAN, INDIA</div>
-        <div class="event-date">Wednesday, 30 December 2026</div>
-        <div class="event-time">7:00 PM ONWARDS</div>
-        <div class="map-btn-row">
-          <a class="double-box-btn" href="https://maps.google.com/?q=Mishtten+Club+and+Resort+Jhalawar" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-            GOOGLE MAPS
-          </a>
-          <a class="double-box-btn" href="https://waze.com/ul?q=Mishtten+Club+and+Resort+Jhalawar" target="_blank">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-            WAZE
-          </a>
-        </div>
-        <button class="double-box-dark" onclick="saveNikahDate()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          ADD TO CALENDAR
-        </button>
-      </div>
-    </section>
-
-    <!-- ================= 6. YOUR PRESENCE IS OUR PRESENT ================= -->
-    <section class="presence-sec">
-      <div class="presence-card">
-        <svg class="gift-sketch-svg" viewBox="0 0 110 110" fill="none" stroke="#5b4550" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="24,52 55,66 55,98 24,84" fill="#ebe0e4"/>
-          <polygon points="86,52 55,66 55,98 86,84" fill="#dfd0d6"/>
-          <polygon points="20,44 55,30 90,44 55,58" fill="#f5eef0"/>
-          <polygon points="20,44 55,58 55,66 20,52" fill="#e6d7dd"/>
-          <polygon points="90,44 55,58 55,66 90,52" fill="#d6c4cc"/>
-          <polygon points="36,37 43,34 74,48 67,51" fill="#cbb5be"/>
-          <polygon points="67,34 74,37 43,51 36,48" fill="#cbb5be"/>
-          <polygon points="36,51 43,54 43,92 36,89" fill="#cbb5be"/>
-          <polygon points="67,54 74,51 74,89 67,92" fill="#cbb5be"/>
-          <path d="M55 38 C38 22, 22 28, 34 40 C40 45, 49 41, 55 38 Z" fill="#e8d8df"/>
-          <path d="M55 38 C72 22, 88 28, 76 40 C70 45, 61 41, 55 38 Z" fill="#dfd0d6"/>
-          <path d="M48 41 C34 52, 26 62, 22 72 L30 70 C35 61, 42 52, 51 43 Z" fill="#e5d5dc"/>
-          <path d="M62 41 C76 52, 84 62, 88 72 L80 70 C75 61, 68 52, 59 43 Z" fill="#d9c6ce"/>
-          <circle cx="63" cy="28" r="10" fill="#f3eaed"/>
-          <path d="M58 27 C61 21, 66 22, 68 27 C66 32, 60 32, 58 27 Z"/>
-          <path d="M56 30 C60 35, 68 35, 71 29"/>
-          <path d="M59 22 C63 19, 68 21, 69 25"/>
-        </svg>
-
-        <h3 class="presence-title">Your<br>presence is<br>our present</h3>
-        <p class="presence-sub">Your love, prayers and company are the greatest gifts we could ask for.</p>
-      </div>
-    </section>
-
-    <!-- ================= 7. KINDLY REPLY / WILL YOU JOIN US ================= -->
-    <section class="rsvp-sec">
-      <svg class="rsvp-envelope-svg" viewBox="0 0 110 92" fill="none" stroke="#e4d8de" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="22,38 55,14 88,38" fill="rgba(255,255,255,0.06)"/>
-        <rect x="28" y="24" width="54" height="36" fill="rgba(255,255,255,0.08)"/>
-        <polygon points="22,38 88,38 88,78 22,78" fill="rgba(89,81,99,0.85)"/>
-        <polyline points="22,38 55,60 88,38"/>
-        <line x1="22" y1="78" x2="45" y2="54"/>
-        <line x1="88" y1="78" x2="65" y2="54"/>
-        <circle cx="55" cy="54" r="7.5" fill="#9c7e8c" stroke="#f0e6ea"/>
-        <circle cx="55" cy="54" r="4.5"/>
-        <path d="M62 68 C74 62, 86 52, 95 40"/>
-        <ellipse cx="73" cy="59" rx="4.5" ry="2" transform="rotate(-35 73 59)" fill="#e4d8de" fill-opacity="0.35"/>
-        <ellipse cx="81" cy="52" rx="4.5" ry="2" transform="rotate(-35 81 52)" fill="#e4d8de" fill-opacity="0.35"/>
-        <ellipse cx="89" cy="44" rx="4.5" ry="2" transform="rotate(-35 89 44)" fill="#e4d8de" fill-opacity="0.35"/>
-        <ellipse cx="78" cy="63" rx="4.5" ry="2" transform="rotate(15 78 63)" fill="#e4d8de" fill-opacity="0.35"/>
-        <ellipse cx="87" cy="55" rx="4.5" ry="2" transform="rotate(15 87 55)" fill="#e4d8de" fill-opacity="0.35"/>
-      </svg>
-
-      <div class="rsvp-kicker">KINDLY REPLY</div>
-      <h2 class="rsvp-title">Will you join us?</h2>
-      <div class="divider-diamond light"><span></span></div>
-
-      <form class="rsvp-form" onsubmit="submitRsvp(event)">
-        <label class="field-lbl">Your name</label>
-        <input type="text" id="rsvpName" class="rsvp-input" placeholder="Full name" required />
-
-        <div class="rsvp-toggle-row">
-          <button type="button" class="rsvp-choice active" id="btnAccept" onclick="setRsvpChoice('Joyfully accepts')">Joyfully accepts</button>
-          <button type="button" class="rsvp-choice" id="btnDecline" onclick="setRsvpChoice('Regretfully declines')">Regretfully declines</button>
-        </div>
-
-        <label class="field-lbl">Phone (optional)</label>
-        <input type="tel" id="rsvpPhone" class="rsvp-input" placeholder="So the family can reach you" />
-
-        <label class="field-lbl">A note (optional)</label>
-        <textarea id="rsvpNote" class="rsvp-textarea" rows="3" placeholder="Write a message for the couple..."></textarea>
-
-        <button type="submit" class="send-reply-btn">SEND REPLY</button>
-        <div class="rsvp-status" id="rsvpStatus"></div>
-      </form>
-    </section>
-
-    <!-- ================= 8. DUAS, A PRAYER & 3D A&S COIN SEAL ================= -->
-    <section class="duas-sec">
-      <div class="event-tag">DUAS &amp; WISHES</div>
-      <h2 class="sec-heading" style="margin-bottom: 6px;">For Arish &amp; Saman</h2>
-      <div class="divider-diamond"><span></span></div>
-
-      <button class="write-wish-btn" onclick="toggleWishBox()">WRITE A WISH</button>
-      <p class="wish-sub" id="wishEmptyText">Be the first to send your duas.</p>
-
-      <div class="wish-box-wrap" id="wishBoxWrap">
-        <input type="text" id="wishSender" class="wish-input" placeholder="Your name" />
-        <input type="text" id="wishMsg" class="wish-input" placeholder="Write your dua or blessing..." />
-        <button type="button" class="write-wish-btn" style="width:100%; margin-top:4px;" onclick="addWish()">POST DUA</button>
-      </div>
-      <div class="wishes-list" id="wishesList"></div>
-
-      <div class="prayer-block">
-        <h3 class="sec-heading" style="font-size: 31px; margin-bottom: 6px;">A prayer</h3>
-        <div class="divider-diamond"><span></span></div>
-
-        <div class="arabic-dua">
-          بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي<br>خَيْرٍ
-        </div>
-
-        <p class="prayer-trans">
-          May Allah bless this marriage with love, peace and barakah, and bring joy to both families always.
-        </p>
-      </div>
-
-      <div class="footer-seal">
-        <div class="wax-coin-3d"><span>A&amp;S</span></div>
-        <div class="footer-names">Arish &amp; Saman</div>
-        <div class="footer-date">29 DECEMBER 2026</div>
-      </div>
-    </section>
-
+  <!-- 1. ROYAL LOCKED OPENING (ZERO IPHONE SCREEN RECORDING) -->
+  <div id="royalOverlay">
+    <div class="royal-stage">
+      <img id="imgBowUntie" class="stage-img" src="./bow-untie.jpeg" alt="Untied Ribbon" />
+      <img id="imgBowTied" class="stage-img" src="./bow-tied.jpeg" alt="Tied Ribbon" />
+      <img id="imgEnvelope" class="stage-img" src="./envelope.jpeg" alt="A&S Sealed Envelope" />
+      <button id="sealTrigger" type="button" aria-label="Tap Seal to Open"></button>
+      <div id="tapHint">Tap Seal to Open</div>
+    </div>
   </div>
 
-  <!-- Floating song control button visible across the entire card -->
-  <button type="button" class="sound-toggle" id="soundToggle" onclick="toggleVideoAudio(event)">🔊 Song On</button>
+  <!-- 2. MAIN WEDDING INVITATION -->
+  <main class="app-container">
+    <section class="hero-card">
+      <img src="./card-main.jpeg" alt="The Blessed Nikah of Arish & Saman" />
+    </section>
+
+    <div class="lower-sections">
+      <!-- Countdown -->
+      <section class="section-block">
+        <h2 class="serif-title">Counting down</h2>
+        <div class="countdown-ticket">
+          <div>
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-label">Days</div>
+          </div>
+          <div>
+            <div class="cd-num" id="cdHours">00</div>
+            <div class="cd-label">Hours</div>
+          </div>
+          <div>
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-label">Minutes</div>
+          </div>
+          <div>
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-label">Seconds</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scratch to Reveal -->
+      <section class="section-block">
+        <h2 class="serif-italic">Save the date</h2>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Scratch below to reveal the Nikah date</p>
+        <div class="scratch-box">
+          <div class="scratch-secret">
+            <div class="day">Monday – Wednesday</div>
+            <div class="date">28 – 30 December 2026</div>
+            <div class="sub">Nikah Ceremony &bull; Jhalawar</div>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+      </section>
+
+      <!-- Celebrations -->
+      <section class="section-block">
+        <h2 class="serif-title">The celebrations</h2>
+        <div class="event-card">
+          <h3>Mehendi &amp; Sangeet</h3>
+          <p>Monday, 28 December 2026 &bull; 6:00 PM Onwards<br/>Mukundra Resort, Jhalawar</p>
+        </div>
+        <div class="event-card">
+          <h3>The Blessed Nikah</h3>
+          <p>Tuesday, 29 December 2026 &bull; 11:30 AM<br/>Mukundra Resort, Jhalawar</p>
+          <a class="map-btn" href="https://maps.google.com/?q=Mukundra+Resort+Jhalawar" target="_blank" rel="noopener">View Location</a>
+        </div>
+        <div class="event-card">
+          <h3>Walima Reception</h3>
+          <p>Wednesday, 30 December 2026 &bull; 7:30 PM Onwards<br/>Mukundra Resort, Jhalawar</p>
+        </div>
+      </section>
+
+      <!-- RSVP -->
+      <section class="section-block" style="margin-bottom:0;">
+        <h2 class="serif-title">RSVP</h2>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:16px;">Kindly confirm your presence to bless the couple</p>
+        <form class="rsvp-form" id="rsvpForm">
+          <input type="text" id="guestName" placeholder="Your Full Name" required />
+          <select id="guestCount">
+            <option value="1 Guest">1 Guest</option>
+            <option value="2 Guests" selected>2 Guests</option>
+            <option value="3 Guests">3 Guests</option>
+            <option value="4+ Family">4+ Family</option>
+          </select>
+          <select id="guestStatus">
+            <option value="Joyfully Attending">Joyfully Attending</option>
+            <option value="Blessings from Afar">Sending Blessings from Afar</option>
+          </select>
+          <button type="submit" class="rsvp-btn">Confirm via WhatsApp</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <button id="songBtn" type="button">Song Off</button>
 
   <script>
-    /* Offline cache so images, video & song keep playing even without internet */
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      const swCode = `
-        const CACHE = 'nikah-arish-saman-v7';
-        self.addEventListener('install', e => {
-          e.waitUntil(
-            caches.open(CACHE).then(c => c.addAll([
-              './', './index.html', './envelope.jpeg', './card-main.jpeg',
-              './opening-final.mp4', './opening.mp4'
-            ]).catch(() => {}))
-          );
-          self.skipWaiting();
-        });
-        self.addEventListener('fetch', e => {
-          e.respondWith(
-            caches.match(e.request).then(res => res || fetch(e.request).then(netRes => {
-              const copy = netRes.clone();
-              caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
-              return netRes;
-            }).catch(() => caches.match('./index.html')))
-          );
-        });
-      `;
-      const swBlob = new Blob([swCode], { type: 'application/javascript' });
-      navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+    // Clear any stale Service Workers / Caches
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
+    }
+    if (window.caches) {
+      caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
     }
 
-    const video = document.getElementById('openingVideo');
-    const wrapper = document.getElementById('videoWrapper');
-    const cleanCover = document.getElementById('cleanCoverImg');
-    const appleMask = document.getElementById('appleMask');
-    const bottomBarMask = document.getElementById('bottomBarMask');
-    const soundToggle = document.getElementById('soundToggle');
+    const overlay = document.getElementById('royalOverlay');
+    const sealTrigger = document.getElementById('sealTrigger');
+    const tapHint = document.getElementById('tapHint');
+    const song = document.getElementById('bgSong');
+    const songBtn = document.getElementById('songBtn');
+    let isOpened = false;
 
-    let handedOff = false;
-    let startedPlaying = false;
-    let userMuted = false;
+    function updateSongLabel() {
+      songBtn.textContent = song.paused ? 'Song Off' : 'Song On';
+    }
 
-    video.addEventListener('loadeddata', () => {
-      if (!startedPlaying) {
-        video.pause();
-        video.currentTime = 0;
+    songBtn.addEventListener('click', () => {
+      if (song.paused) {
+        song.play().then(updateSongLabel).catch(() => {});
+      } else {
+        song.pause();
+        updateSongLabel();
       }
     });
 
-    /* Reveal the main card after unboxing, while keeping the song playing continuously */
-    function revealMainCardKeepSong() {
-      if (handedOff) return;
-      handedOff = true;
-      wrapper.classList.add('hidden');
-      cleanCover.classList.add('hidden');
-      appleMask.classList.add('hidden');
-      bottomBarMask.classList.add('hidden');
-      document.body.classList.add('unlocked');
-      /* Reset playbackRate to 1.0 so the song plays at its natural speed & loops continuously */
-      video.muted = true; video.playbackRate = 0.85;
-      video.loop = true;
+    function triggerRoyalOpening() {
+      if (isOpened) return;
+      isOpened = true;
+
+      // Start song immediately on user tap
+      song.play().then(updateSongLabel).catch(() => {});
+
+      sealTrigger.classList.add('hidden');
+      tapHint.style.opacity = '0';
+
+      // Step 1: Envelope with wax seal slides away -> reveals tied ribbon
+      overlay.classList.add('step-envelope-open');
+
+      // Step 2: Ribbon slowly unties (bow-tied -> bow-untie)
+      setTimeout(() => {
+        overlay.classList.add('step-ribbon-untie');
+      }, 1250);
+
+      // Step 3: Reveal main invitation card & unlock scrolling
+      setTimeout(() => {
+        document.documentElement.classList.remove('locked');
+        document.body.classList.remove('locked');
+        window.scrollTo(0, 0);
+        overlay.classList.add('unlocked');
+        setTimeout(() => overlay.remove(), 1150);
+      }, 2850);
     }
 
-    function startVideoOpening() {
-      if (startedPlaying) return;
-      startedPlaying = true;
-      document.getElementById('tapTrigger').style.display = 'none';
-      cleanCover.classList.add('hidden');
+    sealTrigger.addEventListener('click', triggerRoyalOpening);
+    overlay.addEventListener('click', triggerRoyalOpening);
 
-      video.currentTime = 0;
-      video.playbackRate = 1.65;
-      video.loop = true;
-      video.muted = false;
-      video.volume = 1.0;
-      soundToggle.classList.add('visible');
-
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          video.muted = true;
-          soundToggle.textContent = '🔇 Tap for Song';
-          video.play().then(() => {
-            video.muted = false;
-            soundToggle.textContent = '🔊 Song On';
-          }).catch(() => revealMainCardKeepSong());
-        });
-      }
-    }
-
-    function toggleVideoAudio(e) {
-      e.stopPropagation();
-      userMuted = !video.muted;
-      video.muted = userMuted;
-      if (!userMuted && video.paused) {
-        video.play().catch(() => {});
-      }
-      soundToggle.textContent = video.muted ? '🔇 Song Off' : '🔊 Song On';
-    }
-
-    video.addEventListener('error', revealMainCardKeepSong, true);
-    video.addEventListener('timeupdate', () => {
-      if (startedPlaying && !handedOff && video.currentTime >= 10.6) {
-        /* Do NOT pause video — let the song continue playing in loop across the whole card */
-        revealMainCardKeepSong();
-      }
-    });
-
-    /* Automatically pause song if user closes/minimizes tab or locks phone, resume when back */
-    document.addEventListener('visibilitychange', () => {
-      if (!startedPlaying) return;
-      if (document.hidden) {
-        video.pause();
-      } else if (!userMuted) {
-        video.play().catch(() => {});
-      }
-    });
-
-    const nikahTimestamp = new Date("December 29, 2026 19:30:00").getTime();
+    // Countdown to 28 December 2026
+    const targetDate = new Date('2026-12-28T11:30:00+05:30').getTime();
     function tickCountdown() {
-      const diff = nikahTimestamp - Date.now();
-      if (diff <= 0) return;
-      document.getElementById('cdDays').textContent  = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-      document.getElementById('cdMins').textContent  = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-      document.getElementById('cdSecs').textContent  = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
     }
-    setInterval(tickCountdown, 1000);
     tickCountdown();
+    setInterval(tickCountdown, 1000);
 
-    (function renderOvalPearls() {
-      const svg = document.getElementById('ovalPearlsSvg');
-      for (let i = 0; i < 66; i++) {
-        const angle = (i / 66) * Math.PI * 2;
-        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c.setAttribute("cx", (112 + 105.5 * Math.cos(angle)).toFixed(1));
-        c.setAttribute("cy", (147 + 140.5 * Math.sin(angle)).toFixed(1));
-        c.setAttribute("r", "4.3");
-        c.setAttribute("fill", "url(#bead3d)");
-        svg.appendChild(c);
-      }
-    })();
-
-    (function initScratch() {
-      const canvas = document.getElementById('scratchFoil');
+    // Scratch-to-Reveal Canvas
+    window.addEventListener('load', () => {
+      const canvas = document.getElementById('scratchCanvas');
       const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
-      const foilGrad = ctx.createLinearGradient(0, 0, W, H);
-      foilGrad.addColorStop(0, '#dfc5cf');
-      foilGrad.addColorStop(0.45, '#f8edf1');
-      foilGrad.addColorStop(0.85, '#cfaab8');
-      foilGrad.addColorStop(1, '#e4cbd4');
-      ctx.fillStyle = foilGrad;
-      ctx.fillRect(0, 0, W, H);
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 360;
+      canvas.height = rect.height || 140;
 
-      document.fonts.ready.then(() => {
-        ctx.fillStyle = '#5a4451';
-        ctx.font = 'italic 900 23px "Playfair Display", Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('Scratch to', W / 2, H / 2 - 14);
-        ctx.fillText('reveal', W / 2, H / 2 + 15);
-      });
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#c898a6');
+      grad.addColorStop(0.5, '#dfb8c3');
+      grad.addColorStop(1, '#b58291');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      let isDrawing = false, scratchCount = 0;
-      function eraseAt(x, y) {
+      ctx.fillStyle = '#fff8fa';
+      ctx.font = '600 13px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SCRATCH HERE TO REVEAL', canvas.width / 2, canvas.height / 2 + 5);
+
+      let drawing = false;
+      function scratch(e) {
+        if (!drawing) return;
+        const box = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const x = clientX - box.left;
+        const y = clientY - box.top;
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
         ctx.arc(x, y, 22, 0, Math.PI * 2);
         ctx.fill();
-        if (++scratchCount > 24) canvas.classList.add('revealed');
       }
-      function getCoords(e) {
-        const rect = canvas.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: ((cx - rect.left) / rect.width) * W, y: ((cy - rect.top) / rect.height) * H };
-      }
-      canvas.addEventListener('mousedown', (e) => { isDrawing = true; const p = getCoords(e); eraseAt(p.x, p.y); });
-      window.addEventListener('mouseup', () => { isDrawing = false; });
-      canvas.addEventListener('mousemove', (e) => { if (!isDrawing) return; const p = getCoords(e); eraseAt(p.x, p.y); });
-      canvas.addEventListener('touchstart', (e) => { isDrawing = true; const p = getCoords(e); eraseAt(p.x, p.y); }, { passive: true });
-      canvas.addEventListener('touchend', () => { isDrawing = false; });
-      canvas.addEventListener('touchmove', (e) => { if (!isDrawing) return; const p = getCoords(e); eraseAt(p.x, p.y); }, { passive: true });
-    })();
 
-    function saveNikahDate() {
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT',
-        'DTSTART:20261229T140000Z', 'DTEND:20261230T173000Z',
-        'SUMMARY:The Blessed Nikah of Arish & Saman',
-        'LOCATION:Mukundra Resort, Jhalawar, Rajasthan, India',
-        'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-      link.download = 'Nikah-Arish-Saman-29-Dec-2026.ics';
-      link.click();
-    }
+      canvas.addEventListener('mousedown', (e) => { drawing = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { drawing = false; });
 
-    let rsvpChoice = 'Joyfully accepts';
-    function setRsvpChoice(choice) {
-      rsvpChoice = choice;
-      document.getElementById('btnAccept').classList.toggle('active', choice === 'Joyfully accepts');
-      document.getElementById('btnDecline').classList.toggle('active', choice === 'Regretfully declines');
-    }
-    function submitRsvp(e) {
+      canvas.addEventListener('touchstart', (e) => { drawing = true; scratch(e); }, { passive: true });
+      canvas.addEventListener('touchmove', scratch, { passive: true });
+      window.addEventListener('touchend', () => { drawing = false; });
+    });
+
+    // WhatsApp RSVP Submit
+    document.getElementById('rsvpForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('rsvpName').value.trim();
-      const phone = document.getElementById('rsvpPhone').value.trim();
-      const note = document.getElementById('rsvpNote').value.trim();
-      if (!name) return;
-
-      const msgLines = [
-        `*Nikah RSVP — Arish & Saman (29 Dec 2026)*`,
-        `• *Name:* ${name}`,
-        `• *Response:* ${rsvpChoice}`
-      ];
-      if (phone) msgLines.push(`• *Phone:* ${phone}`);
-      if (note) msgLines.push(`• *Note:* ${note}`);
-
-      const waUrl = `https://wa.me/918696222336?text=${encodeURIComponent(msgLines.join('\n'))}`;
-      window.open(waUrl, '_blank');
-
-      document.getElementById('rsvpStatus').textContent = `JazakAllah Khair, ${name}! Opening WhatsApp to send your RSVP.`;
-      e.target.reset();
-    }
-
-    function toggleWishBox() {
-      document.getElementById('wishBoxWrap').classList.toggle('open');
-    }
-    function addWish() {
-      const sender = document.getElementById('wishSender').value.trim() || 'Well-wisher';
-      const msg = document.getElementById('wishMsg').value.trim();
-      if (!msg) return;
-      document.getElementById('wishEmptyText').style.display = 'none';
-      const card = document.createElement('div');
-      card.className = 'wish-card';
-      card.innerHTML = `<strong>${sender}:</strong> ${msg}`;
-      document.getElementById('wishesList').prepend(card);
-      document.getElementById('wishSender').value = '';
-      document.getElementById('wishMsg').value = '';
-      document.getElementById('wishBoxWrap').classList.remove('open');
-    }
+      const name = document.getElementById('guestName').value.trim();
+      const guests = document.getElementById('guestCount').value;
+      const status = document.getElementById('guestStatus').value;
+      const msg = encodeURIComponent(`Assalamu Alaikum! RSVP for Arish & Saman's Nikah:\nName: ${name}\nGuests: ${guests}\nResponse: ${status}`);
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    });
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
