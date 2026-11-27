@@ -653,8 +653,8 @@
     visibility: hidden !important;
     pointer-events: none !important;
   }
-  /* Purane envelope/video layer ko permanently hide karein taaki card-main.jpeg dikhe */
-  #envelopeStage, .envelope-stage, video, img[src*="envelope.jpeg"] {
+  /* Sirf purane broken video/stage ko hide rakhein, envelope.jpeg aur card ko visible rakhein */
+  #envelopeStage, .envelope-stage, video {
     display: none !important;
   }
   #royalLockOverlay {
@@ -670,7 +670,7 @@
   }
   #royalLockOverlay.opened {
     opacity: 0;
-    transform: scale(1.06);
+    transform: scale(1.05);
     pointer-events: none;
   }
   .royal-frame {
@@ -769,22 +769,26 @@
     if (started) return;
     started = true;
 
+    // 1. Song turant start karein
     const audio = document.querySelector('audio') || new Audio('./song.mpeg');
     audio.loop = true;
     audio.play().catch(() => {});
 
+    // 2. Gol A&S button upar ud kar alag hoga
     sealBtn.classList.add('fly-away');
 
+    // 3. Ribbon khulegi (bow-tied -> bow-untie)
     setTimeout(() => {
       overlay.classList.add('untying');
-    }, 350);
+    }, 450);
 
+    // 4. Ribbon khulne ke baad poora card aur countdown dikhega
     setTimeout(() => {
       document.documentElement.classList.remove('royal-locked');
       document.body.classList.remove('royal-locked');
       overlay.classList.add('opened');
       setTimeout(() => overlay.remove(), 1150);
-    }, 2200);
+    }, 2400);
   }
 
   sealBtn.addEventListener('click', openRoyalInvite);
@@ -792,6 +796,7 @@
 })();
 </script>
 <!-- ROYAL-LOCK-END -->
+
 
 
   <div class="invite-shell">
@@ -1495,6 +1500,7 @@
   </script>
 </body>
 </html>
+
 
 
 
