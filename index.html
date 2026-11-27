@@ -665,7 +665,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    transition: opacity 0.7s ease;
+    transition: opacity 0.75s ease;
   }
   #royalIntroScreen.done {
     opacity: 0;
@@ -682,7 +682,6 @@
     align-items: center;
     justify-content: center;
   }
-  /* Video ko top-aligned 1.15x zoom karne se neeche ke 'Back to editing' aur 'Replay' buttons screen ke bahar crop ho jayenge */
   #royalIntroVideo {
     position: absolute;
     inset: 0;
@@ -706,35 +705,45 @@
     opacity: 0;
     pointer-events: none;
   }
+  /* Front par wahi gol A&S TAP TO OPEN wax-seal button */
   #royalIntroBtn {
     position: relative;
-    z-index: 5;
-    width: 120px;
-    height: 120px;
+    z-index: 10;
+    width: 104px;
+    height: 104px;
     border-radius: 50%;
-    border: none;
-    background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
+    border: 2px solid rgba(255, 238, 242, 0.82);
+    background: radial-gradient(circle at 35% 30%, #d9afb9, #9d6d7b 70%, #7a4f5c);
+    color: #fff8fa;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), inset 0 2px 6px rgba(255, 255, 255, 0.45);
     cursor: pointer;
-    animation: royalPulse 2s infinite ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: royalPulse 2.1s infinite ease-in-out;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
   }
-  #royalIntroText {
-    position: absolute;
-    bottom: 10%;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 5;
-    color: #fff6f8;
-    font-family: Georgia, serif;
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.75);
+  #royalIntroBtn span.sub {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    margin-top: 3px;
+    opacity: 0.94;
+    font-family: sans-serif;
+  }
+  #royalIntroBtn.fly-away {
+    animation: none;
+    transform: translateY(-220px) scale(0.38) rotate(24deg);
+    opacity: 0;
     pointer-events: none;
-    white-space: nowrap;
   }
   @keyframes royalPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(235, 200, 210, 0.5); }
-    50% { transform: scale(1.08); box-shadow: 0 0 0 18px rgba(235, 200, 210, 0); }
+    0%, 100% { transform: scale(1); box-shadow: 0 12px 30px rgba(0,0,0,0.52), 0 0 0 0 rgba(217,175,185,0.55); }
+    50% { transform: scale(1.06); box-shadow: 0 16px 36px rgba(0,0,0,0.6), 0 0 0 16px rgba(217,175,185,0); }
   }
 </style>
 
@@ -745,8 +754,10 @@
       <source src="./opening.mp4" type="video/mp4" />
     </video>
     <img id="royalIntroCover" src="./envelope.jpeg" alt="A&S Sealed Envelope" />
-    <button id="royalIntroBtn" type="button" aria-label="Tap Seal to Open"></button>
-    <div id="royalIntroText">Tap Seal to Open</div>
+    <button id="royalIntroBtn" type="button" aria-label="Tap to Open Invitation">
+      A&amp;S
+      <span class="sub">TAP TO OPEN</span>
+    </button>
   </div>
 </div>
 
@@ -759,7 +770,6 @@
   const cover = document.getElementById('royalIntroCover');
   const video = document.getElementById('royalIntroVideo');
   const btn = document.getElementById('royalIntroBtn');
-  const txt = document.getElementById('royalIntroText');
   let started = false;
   let finished = false;
 
@@ -776,7 +786,7 @@
     window.scrollTo(0, 0);
 
     screen.classList.add('done');
-    setTimeout(() => screen.remove(), 750);
+    setTimeout(() => screen.remove(), 800);
   }
 
   function playIntro() {
@@ -787,21 +797,20 @@
     audio.loop = true;
     audio.play().catch(() => {});
 
-    btn.style.display = 'none';
-    txt.style.display = 'none';
+    // Gol button upar ud kar gayab hoga
+    btn.classList.add('fly-away');
 
     video.muted = true;
     video.currentTime = 0;
     const p = video.play();
     if (p !== undefined) {
       p.then(() => {
-        setTimeout(() => cover.classList.add('hide'), 120);
+        setTimeout(() => cover.classList.add('hide'), 150);
       }).catch(() => finishIntro());
     } else {
       cover.classList.add('hide');
     }
 
-    // Video me 10.2 sec par opening complete hokar Arish & Saman card aa jata hai
     video.addEventListener('timeupdate', () => {
       if (video.currentTime >= 10.2) finishIntro();
     });
@@ -814,9 +823,6 @@
 })();
 </script>
 <!-- ROYAL-LOCK-END -->
-
-
-
   <div class="invite-shell">
 
     <!-- ================= 1. HERO OPENING ================= -->
@@ -1518,6 +1524,3 @@
   </script>
 </body>
 </html>
-
-
-
