@@ -641,6 +641,159 @@
   </style>
 </head>
 <body>
+<!-- ROYAL-LOCK-START -->
+<style>
+  html.royal-locked, body.royal-locked {
+    overflow: hidden !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+  body.royal-locked > *:not(#royalLockOverlay):not(audio):not(script):not(style) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  #royalLockOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: #1a1116;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 1.1s ease, transform 1.1s ease;
+  }
+  #royalLockOverlay.opened {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+  .royal-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 480px;
+    background: #23171d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .royal-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 1.1s ease, transform 1.3s ease;
+  }
+  #royalBowUntie {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  #royalLockOverlay.untying #royalBowTied {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  #royalLockOverlay.untying #royalBowUntie {
+    opacity: 1;
+    transform: scale(1);
+  }
+  #royalSealBtn {
+    position: relative;
+    z-index: 10;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 235, 240, 0.75);
+    background: radial-gradient(circle at 35% 30%, #d8aeb9, #9f6f7d 70%, #7d525f);
+    color: #fff8fa;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: sealPulse 2.2s infinite ease-in-out;
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+  }
+  #royalSealBtn span.sub {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    margin-top: 3px;
+    opacity: 0.9;
+    font-family: sans-serif;
+  }
+  #royalSealBtn.fly-away {
+    animation: none;
+    transform: translateY(-160px) scale(0.35) rotate(28deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes sealPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 10px 28px rgba(0,0,0,0.45), 0 0 0 0 rgba(216,174,185,0.5); }
+    50% { transform: scale(1.06); box-shadow: 0 14px 34px rgba(0,0,0,0.55), 0 0 0 14px rgba(216,174,185,0); }
+  }
+</style>
+
+<div id="royalLockOverlay">
+  <div class="royal-frame">
+    <img id="royalBowTied" class="royal-layer" src="./bow-tied.jpeg" alt="Closed Ribbon Envelope" />
+    <img id="royalBowUntie" class="royal-layer" src="./bow-untie.jpeg" alt="Opening Ribbon Envelope" />
+    <button id="royalSealBtn" type="button" aria-label="Open Invitation">
+      A&amp;S
+      <span class="sub">TAP TO OPEN</span>
+    </button>
+  </div>
+</div>
+
+<script>
+(function() {
+  document.documentElement.classList.add('royal-locked');
+  document.body.classList.add('royal-locked');
+
+  const overlay = document.getElementById('royalLockOverlay');
+  const sealBtn = document.getElementById('royalSealBtn');
+  let started = false;
+
+  function openRoyalInvite() {
+    if (started) return;
+    started = true;
+
+    // 1. Song turant start karein
+    const audio = document.querySelector('audio') || new Audio('./song.mpeg');
+    audio.loop = true;
+    audio.play().catch(() => {});
+
+    // 2. Gol A&S button ud kar alag hoga
+    sealBtn.classList.add('fly-away');
+
+    // 3. Thodi der baad ribbon khulegi (bow-tied -> bow-untie)
+    setTimeout(() => {
+      overlay.classList.add('untying');
+    }, 350);
+
+    // 4. Ribbon khulne ke baad hi andr ka card unlock hokar dikhega
+    setTimeout(() => {
+      document.documentElement.classList.remove('royal-locked');
+      document.body.classList.remove('royal-locked');
+      const oldStage = document.getElementById('envelopeStage') || document.querySelector('.envelope-stage');
+      if (oldStage) oldStage.style.display = 'none';
+      overlay.classList.add('opened');
+      setTimeout(() => overlay.remove(), 1150);
+    }, 1850);
+  }
+
+  sealBtn.addEventListener('click', openRoyalInvite);
+  overlay.addEventListener('click', openRoyalInvite);
+})();
+</script>
+<!-- ROYAL-LOCK-END -->
   <div class="invite-shell">
 
     <!-- ================= 1. HERO OPENING ================= -->
@@ -1342,3 +1495,4 @@
   </script>
 </body>
 </html>
+
