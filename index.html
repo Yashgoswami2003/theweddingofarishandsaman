@@ -50,7 +50,7 @@
       box-shadow: 0 0 90px rgba(0, 0, 0, 0.85);
     }
 
-    /* ================= 1. HERO ROYAL UNBOXING (EXACT VIDEO SEQUENCE) ================= */
+    /* ================= 1. HERO ROYAL UNBOXING ================= */
     .hero-viewport {
       position: relative;
       width: 100%;
@@ -83,20 +83,21 @@
       pointer-events: none;
     }
 
-    /* 2. Exact 3D Unboxing Video (opening.mp4) - Mirrored fix + Zoom crop to hide top/bottom UI overlays */
+    /* 2. Unboxing Video - Zoom crop hides top/bottom overlays without mirroring */
     #openingVideo {
       z-index: 20;
       opacity: 1;
-      transform: scaleX(-1) scale(1.18);
+      transform: scale(1.16);
       transform-origin: center center;
       transition: opacity 0.65s ease;
     }
     .hero-viewport.show-final-card #openingVideo {
       opacity: 0;
       pointer-events: none;
+      display: none;
     }
 
-    /* 3. Crisp HD Card + Live Typography (Fades in seamlessly at video end) */
+    /* 3. Crisp HD Card + Live Typography */
     .final-card-stage {
       position: absolute;
       inset: 0;
@@ -730,8 +731,9 @@
         </div>
       </div>
 
-      <!-- 2. Clean 3D Unboxing Video (opening.mp4) -->
+      <!-- 2. Clean 3D Unboxing Video (opening-web.mp4) -->
       <video id="openingVideo" class="hero-layer" muted playsinline webkit-playsinline preload="auto">
+        <source src="opening-web.mp4" type="video/mp4" />
         <source src="opening.mp4" type="video/mp4" />
       </video>
 
@@ -1202,6 +1204,7 @@
     function finishCardReveal() {
       if (textRevealed) return;
       textRevealed = true;
+      openingVideo.pause();
       heroStage.classList.add('show-final-card');
       setTimeout(() => heroStage.classList.add('step-text-1'), 150);
       setTimeout(() => heroStage.classList.add('step-text-2'), 450);
@@ -1226,7 +1229,7 @@
       });
       soundToggle.classList.add('visible');
 
-      // Envelope image hata kar clean video play karo
+      // Envelope image hata kar unboxing video play karo
       heroStage.classList.add('is-playing');
       openingVideo.currentTime = 0;
       openingVideo.playbackRate = 1.0;
@@ -1235,9 +1238,9 @@
       });
     }
 
-    // Video bilkul end hone par hi HD card + text reveal (no premature jump on slow network)
+    // Envelope aur ribbon khulne (4.2s) ke turant baad video band karke asli interactive page dikhao
     openingVideo.addEventListener('timeupdate', () => {
-      if (openingVideo.duration && openingVideo.duration > 1 && (openingVideo.duration - openingVideo.currentTime) <= 0.35) {
+      if (openingVideo.currentTime >= 4.2 || (openingVideo.duration && (openingVideo.duration - openingVideo.currentTime) <= 0.35)) {
         finishCardReveal();
       }
     });
