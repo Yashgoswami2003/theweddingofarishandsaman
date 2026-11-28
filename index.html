@@ -30,6 +30,7 @@
 
     html.locked, body.locked {
       overflow: hidden !important;
+      height: 100svh !important;
       height: 100dvh !important;
       max-height: 100dvh !important;
     }
@@ -39,6 +40,7 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       display: flex;
       justify-content: center;
+      min-height: 100svh;
       min-height: 100dvh;
       overflow-x: hidden;
     }
@@ -50,13 +52,14 @@
       box-shadow: 0 0 90px rgba(0, 0, 0, 0.85);
     }
 
-    /* ================= 1. HERO ROYAL UNBOXING ================= */
+    /* ================= 1. HERO VIDEO UNBOXING ================= */
     .hero-viewport {
       position: relative;
       width: 100%;
+      height: 100svh;
       height: 100dvh;
       max-height: 820px;
-      min-height: 620px;
+      min-height: 540px;
       margin: 0 auto;
       background: #b990a0;
       overflow: hidden;
@@ -73,36 +76,7 @@
       -webkit-user-drag: none;
     }
 
-    /* 1. Initial Envelope Cover (Always stays visible until user taps the center wax seal) */
-    #envCoverImg {
-      z-index: 30;
-      opacity: 1;
-      transition: opacity 0.35s ease;
-    }
-    .hero-viewport.is-playing #envCoverImg {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* 2. Unboxing Video (Hidden completely until user taps center circle; zoom crops top/bottom icons) */
-    #openingVideo {
-      z-index: 20;
-      display: none;
-      opacity: 1;
-      transform: scale(1.18);
-      transform-origin: center center;
-      transition: opacity 0.65s ease;
-    }
-    .hero-viewport.is-playing #openingVideo {
-      display: block;
-    }
-    .hero-viewport.show-final-card #openingVideo {
-      opacity: 0;
-      pointer-events: none;
-      display: none;
-    }
-
-    /* 3. Crisp HD Card + Live Typography */
+    /* Layer 1: Final Crisp HD Card + Live Typography */
     .final-card-stage {
       position: absolute;
       inset: 0;
@@ -124,8 +98,8 @@
 
     .reveal-line {
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: translateY(10px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
     .hero-viewport.step-text-1 .line-bismillah { opacity: 1; transform: translateY(0); }
     .hero-viewport.step-text-2 .line-sub       { opacity: 1; transform: translateY(0); }
@@ -170,13 +144,39 @@
       color: #5d4652;
     }
 
-    /* Tap Hotspot on Center A&S Wax Seal (Beech wala gola) */
+    /* Layer 2: Real Unboxing Video (Gol seal fly + Ribbon untie) */
+    #openingVideo {
+      z-index: 25;
+      opacity: 1;
+      transform: scale(1.18);
+      transform-origin: center center;
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+    }
+    .hero-viewport.show-final-card #openingVideo {
+      opacity: 0;
+      display: none;
+    }
+
+    /* Layer 3: Initial Closed Envelope Image (Shows immediately before tap) */
+    #closedEnvelopeImg {
+      z-index: 30;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .hero-viewport.video-started #closedEnvelopeImg {
+      opacity: 0;
+      display: none;
+    }
+
+    /* Center A&S Wax Seal Tap Hotspot */
     .wax-tap-hotspot {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 140px;
-      height: 140px;
+      width: 150px;
+      height: 150px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       z-index: 50;
@@ -722,10 +722,10 @@
 
   <div class="invite-shell">
 
-    <!-- ================= 1. HERO ROYAL UNBOXING ================= -->
+    <!-- ================= 1. HERO VIDEO UNBOXING ================= -->
     <section class="hero-viewport" id="heroStage">
 
-      <!-- 1. Crisp HD Final Card + Live Typography -->
+      <!-- Layer 1: Final Crisp HD Card + Live Typography -->
       <div class="final-card-stage">
         <img src="card-bg.jpeg" alt="" class="hero-layer" />
         <div class="card-live-text">
@@ -736,16 +736,16 @@
         </div>
       </div>
 
-      <!-- 2. Unboxing Video (Does NOT load or play until user clicks center wax seal) -->
-      <video id="openingVideo" class="hero-layer" muted playsinline webkit-playsinline preload="none">
-        <source src="opening-web.mp4" type="video/mp4" />
-        <source src="opening.mp4" type="video/mp4" />
+      <!-- Layer 2: Real Unboxing Video (Gol seal udega + Ribbon khulega) -->
+      <video id="openingVideo" class="hero-layer" muted playsinline webkit-playsinline x5-playsinline disableRemotePlayback preload="auto">
+        <source src="./opening-web.mp4" type="video/mp4" />
+        <source src="./opening.mp4" type="video/mp4" />
       </video>
 
-      <!-- 3. Initial Closed Envelope Cover (Stays locked until center tap) -->
-      <img src="envelope.jpeg" alt="Closed Envelope" class="hero-layer" id="envCoverImg" />
+      <!-- Layer 3: Initial Closed Envelope Image -->
+      <img id="closedEnvelopeImg" src="envelope.jpeg" alt="The Blessed Nikah of Arish & Saman" class="hero-layer" />
 
-      <!-- 4. Center Wax Seal Tap Hotspot (Beech wala gola) -->
+      <!-- Center A&S Wax Seal Tap Hotspot -->
       <div class="wax-tap-hotspot" id="waxCoinFlyer" role="button" tabindex="0" aria-label="Tap A&S Wax Seal"></div>
 
       <div class="scroll-cue">SCROLL</div>
@@ -1210,15 +1210,21 @@
       if (textRevealed) return;
       textRevealed = true;
       openingVideo.pause();
-      // Bina dobara animation ke seedha final card aur text dikhao (no double opening)
-      heroStage.classList.add('show-final-card', 'step-text-1', 'step-text-2', 'step-text-3', 'step-text-4');
-      document.documentElement.classList.remove('locked');
-      document.body.classList.remove('locked');
+      heroStage.classList.add('show-final-card');
+      setTimeout(() => { heroStage.classList.add('step-text-1'); }, 80);
+      setTimeout(() => { heroStage.classList.add('step-text-2'); }, 250);
+      setTimeout(() => { heroStage.classList.add('step-text-3'); }, 420);
+      setTimeout(() => {
+        heroStage.classList.add('step-text-4');
+        document.documentElement.classList.remove('locked');
+        document.body.classList.remove('locked');
+      }, 600);
     }
 
     function startOpeningSequence() {
       if (isUnboxingStarted) return;
       isUnboxingStarted = true;
+      heroStage.classList.add('is-playing');
 
       // 1. Song sirf beech wale gole par click ke baad chalega
       song.volume = 1.0;
@@ -1229,18 +1235,36 @@
       });
       soundToggle.classList.add('visible');
 
-      // 2. Envelope cover hatakar poora ribbon unboxing video chalao
-      heroStage.classList.add('is-playing');
-      openingVideo.load();
+      // 2. Start compressed opening video (gol seal fly + ribbon untie)
       openingVideo.currentTime = 0;
       openingVideo.playbackRate = 1.0;
-      openingVideo.play().catch(() => {
-        finishCardReveal();
-      });
+
+      // Closed envelope image tabhi hatao jab video ka pehla frame chal pade (zero black flash)
+      const hideCover = () => {
+        heroStage.classList.add('video-started');
+      };
+      openingVideo.addEventListener('playing', hideCover, { once: true });
+      setTimeout(hideCover, 150);
+
+      const playPromise = openingVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          finishCardReveal();
+        });
+      }
     }
 
-    // Poora ribbon + envelope unboxing video khatam hone par hi final card par switch karo
+    // 9.4s par ribbon poora khul jata hai — turant HD card + text reveal
+    openingVideo.addEventListener('timeupdate', () => {
+      if (!isUnboxingStarted) return;
+      if (openingVideo.currentTime >= 9.4) {
+        finishCardReveal();
+      }
+    });
     openingVideo.addEventListener('ended', () => {
+      if (isUnboxingStarted) finishCardReveal();
+    });
+    openingVideo.addEventListener('error', () => {
       if (isUnboxingStarted) finishCardReveal();
     });
 
