@@ -83,11 +83,13 @@
       pointer-events: none;
     }
 
-    /* 2. Exact 3D Unboxing Video (opening-web.mp4) */
+    /* 2. Exact 3D Unboxing Video (opening.mp4) - Mirrored fix + Zoom crop to hide top/bottom UI overlays */
     #openingVideo {
       z-index: 20;
       opacity: 1;
-      transition: opacity 0.7s ease;
+      transform: scaleX(-1) scale(1.18);
+      transform-origin: center center;
+      transition: opacity 0.65s ease;
     }
     .hero-viewport.show-final-card #openingVideo {
       opacity: 0;
@@ -728,9 +730,8 @@
         </div>
       </div>
 
-      <!-- 2. Exact 3D Unboxing Video (opening-web.mp4) -->
-      <video id="openingVideo" class="hero-layer" muted playsinline preload="auto">
-        <source src="opening-web.mp4" type="video/mp4" />
+      <!-- 2. Clean 3D Unboxing Video (opening.mp4) -->
+      <video id="openingVideo" class="hero-layer" muted playsinline webkit-playsinline preload="auto">
         <source src="opening.mp4" type="video/mp4" />
       </video>
 
@@ -1225,7 +1226,7 @@
       });
       soundToggle.classList.add('visible');
 
-      // Envelope image hata kar asli 3D video play karo
+      // Envelope image hata kar clean video play karo
       heroStage.classList.add('is-playing');
       openingVideo.currentTime = 0;
       openingVideo.playbackRate = 1.0;
@@ -1234,9 +1235,9 @@
       });
     }
 
-    // Video ke last 1.2 seconds (jab ribbon poora khul jata hai) par HD card + text reveal
+    // Video bilkul end hone par hi HD card + text reveal (no premature jump on slow network)
     openingVideo.addEventListener('timeupdate', () => {
-      if (openingVideo.duration && openingVideo.currentTime >= Math.min(9.5, openingVideo.duration - 1.0)) {
+      if (openingVideo.duration && openingVideo.duration > 1 && (openingVideo.duration - openingVideo.currentTime) <= 0.35) {
         finishCardReveal();
       }
     });
