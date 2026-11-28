@@ -73,9 +73,10 @@
       -webkit-user-drag: none;
     }
 
-    /* 1. Initial Envelope Cover (Visible before tap) */
+    /* 1. Initial Envelope Cover (Always stays visible until user taps the center wax seal) */
     #envCoverImg {
       z-index: 30;
+      opacity: 1;
       transition: opacity 0.35s ease;
     }
     .hero-viewport.is-playing #envCoverImg {
@@ -83,13 +84,17 @@
       pointer-events: none;
     }
 
-    /* 2. Unboxing Video - Zoom crop hides top/bottom overlays without mirroring */
+    /* 2. Unboxing Video (Hidden completely until user taps center circle; zoom crops top/bottom icons) */
     #openingVideo {
       z-index: 20;
+      display: none;
       opacity: 1;
-      transform: scale(1.16);
+      transform: scale(1.18);
       transform-origin: center center;
       transition: opacity 0.65s ease;
+    }
+    .hero-viewport.is-playing #openingVideo {
+      display: block;
     }
     .hero-viewport.show-final-card #openingVideo {
       opacity: 0;
@@ -165,13 +170,13 @@
       color: #5d4652;
     }
 
-    /* Tap Hotspot on Center A&S Wax Seal */
+    /* Tap Hotspot on Center A&S Wax Seal (Beech wala gola) */
     .wax-tap-hotspot {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 130px;
-      height: 130px;
+      width: 140px;
+      height: 140px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       z-index: 50;
@@ -713,7 +718,7 @@
 <body class="locked">
 
   <!-- Background Song -->
-  <audio id="bgSong" src="song.mpeg" loop preload="auto"></audio>
+  <audio id="bgSong" src="song.mpeg" loop preload="none"></audio>
 
   <div class="invite-shell">
 
@@ -731,16 +736,16 @@
         </div>
       </div>
 
-      <!-- 2. Clean 3D Unboxing Video (opening-web.mp4) -->
-      <video id="openingVideo" class="hero-layer" muted playsinline webkit-playsinline preload="auto">
+      <!-- 2. Unboxing Video (Does NOT load or play until user clicks center wax seal) -->
+      <video id="openingVideo" class="hero-layer" muted playsinline webkit-playsinline preload="none">
         <source src="opening-web.mp4" type="video/mp4" />
         <source src="opening.mp4" type="video/mp4" />
       </video>
 
-      <!-- 3. Initial Closed Envelope Cover -->
+      <!-- 3. Initial Closed Envelope Cover (Stays locked until center tap) -->
       <img src="envelope.jpeg" alt="Closed Envelope" class="hero-layer" id="envCoverImg" />
 
-      <!-- 4. Center Wax Seal Tap Hotspot -->
+      <!-- 4. Center Wax Seal Tap Hotspot (Beech wala gola) -->
       <div class="wax-tap-hotspot" id="waxCoinFlyer" role="button" tabindex="0" aria-label="Tap A&S Wax Seal"></div>
 
       <div class="scroll-cue">SCROLL</div>
@@ -1220,7 +1225,7 @@
       if (isUnboxingStarted) return;
       isUnboxingStarted = true;
 
-      // Song turant start
+      // 1. Song sirf beech wale gole par click ke baad chalega
       song.volume = 1.0;
       song.play().then(() => {
         soundToggle.textContent = '🔊 Song On';
@@ -1229,8 +1234,9 @@
       });
       soundToggle.classList.add('visible');
 
-      // Envelope image hata kar unboxing video play karo
+      // 2. Envelope cover hatakar video sirf ab load aur play hoga
       heroStage.classList.add('is-playing');
+      openingVideo.load();
       openingVideo.currentTime = 0;
       openingVideo.playbackRate = 1.0;
       openingVideo.play().catch(() => {
@@ -1238,14 +1244,18 @@
       });
     }
 
-    // Envelope aur ribbon khulne (4.2s) ke turant baad video band karke asli interactive page dikhao
+    // Ribbon khulne (4.5s) ke turant baad video band karke asli interactive card dikhao
     openingVideo.addEventListener('timeupdate', () => {
-      if (openingVideo.currentTime >= 4.2 || (openingVideo.duration && (openingVideo.duration - openingVideo.currentTime) <= 0.35)) {
+      if (!isUnboxingStarted) return;
+      if (openingVideo.currentTime >= 4.5 || (openingVideo.duration && (openingVideo.duration - openingVideo.currentTime) <= 0.35)) {
         finishCardReveal();
       }
     });
-    openingVideo.addEventListener('ended', finishCardReveal);
+    openingVideo.addEventListener('ended', () => {
+      if (isUnboxingStarted) finishCardReveal();
+    });
 
+    // Sirf beech wale gole (waxCoinFlyer) par click/tap se hi open hoga
     waxCoinFlyer.addEventListener('click', startOpeningSequence);
     waxCoinFlyer.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') startOpeningSequence();
